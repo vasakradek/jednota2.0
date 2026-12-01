@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Jednota">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<title>Jednota</title>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>window.Peer||document.write('<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"><\/script>')</script>
+<script>window.Peer||document.write('<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/peerjs@1.3.2/dist/peerjs.min.js"><\/script>')</script>
+<script>(()=>{var d=(t,e)=>()=>{try{return e||t((e={exports:{}}).exports,e),e.exports}catch(n){throw e=0,n}};var N=d((dt,G)=>{G.exports={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8}});var X=d((mt,U)=>{var ut=N();function K(t){this.mode=ut.MODE_8BIT_BYTE,this.data=t}K.prototype={getLength:function(){return this.data.length},write:function(t){for(var e=0;e<this.data.length;e++)t.put(this.data.charCodeAt(e),8)}};U.exports=K});var I=d((Et,Y)=>{var v={glog:function(t){if(t<1)throw new Error("glog("+t+")");return v.LOG_TABLE[t]},gexp:function(t){for(;t<0;)t+=255;for(;t>=256;)t-=255;return v.EXP_TABLE[t]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)};for(f=0;f<8;f++)v.EXP_TABLE[f]=1<<f;var f;for(f=8;f<256;f++)v.EXP_TABLE[f]=v.EXP_TABLE[f-4]^v.EXP_TABLE[f-5]^v.EXP_TABLE[f-6]^v.EXP_TABLE[f-8];var f;for(f=0;f<255;f++)v.LOG_TABLE[v.EXP_TABLE[f]]=f;var f;Y.exports=v});var b=d((Tt,x)=>{var A=I();function _(t,e){if(t.length===void 0)throw new Error(t.length+"/"+e);for(var n=0;n<t.length&&t[n]===0;)n++;this.num=new Array(t.length-n+e);for(var r=0;r<t.length-n;r++)this.num[r]=t[r+n]}_.prototype={get:function(t){return this.num[t]},getLength:function(){return this.num.length},multiply:function(t){for(var e=new Array(this.getLength()+t.getLength()-1),n=0;n<this.getLength();n++)for(var r=0;r<t.getLength();r++)e[n+r]^=A.gexp(A.glog(this.get(n))+A.glog(t.get(r)));return new _(e,0)},mod:function(t){if(this.getLength()-t.getLength()<0)return this;for(var e=A.glog(this.get(0))-A.glog(t.get(0)),n=new Array(this.getLength()),r=0;r<this.getLength();r++)n[r]=this.get(r);for(var i=0;i<t.getLength();i++)n[i]^=A.gexp(A.glog(t.get(i))+e);return new _(n,0).mod(t)}};x.exports=_});var F=d((Bt,J)=>{J.exports={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7}});var Z=d((Lt,W)=>{var g=N(),V=b(),st=I(),T=F(),l={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(t){for(var e=t<<10;l.getBCHDigit(e)-l.getBCHDigit(l.G15)>=0;)e^=l.G15<<l.getBCHDigit(e)-l.getBCHDigit(l.G15);return(t<<10|e)^l.G15_MASK},getBCHTypeNumber:function(t){for(var e=t<<12;l.getBCHDigit(e)-l.getBCHDigit(l.G18)>=0;)e^=l.G18<<l.getBCHDigit(e)-l.getBCHDigit(l.G18);return t<<12|e},getBCHDigit:function(t){for(var e=0;t!==0;)e++,t>>>=1;return e},getPatternPosition:function(t){return l.PATTERN_POSITION_TABLE[t-1]},getMask:function(t,e,n){switch(t){case T.PATTERN000:return(e+n)%2===0;case T.PATTERN001:return e%2===0;case T.PATTERN010:return n%3===0;case T.PATTERN011:return(e+n)%3===0;case T.PATTERN100:return(Math.floor(e/2)+Math.floor(n/3))%2===0;case T.PATTERN101:return e*n%2+e*n%3===0;case T.PATTERN110:return(e*n%2+e*n%3)%2===0;case T.PATTERN111:return(e*n%3+(e+n)%2)%2===0;default:throw new Error("bad maskPattern:"+t)}},getErrorCorrectPolynomial:function(t){for(var e=new V([1],0),n=0;n<t;n++)e=e.multiply(new V([1,st.gexp(n)],0));return e},getLengthInBits:function(t,e){if(1<=e&&e<10)switch(t){case g.MODE_NUMBER:return 10;case g.MODE_ALPHA_NUM:return 9;case g.MODE_8BIT_BYTE:return 8;case g.MODE_KANJI:return 8;default:throw new Error("mode:"+t)}else if(e<27)switch(t){case g.MODE_NUMBER:return 12;case g.MODE_ALPHA_NUM:return 11;case g.MODE_8BIT_BYTE:return 16;case g.MODE_KANJI:return 10;default:throw new Error("mode:"+t)}else if(e<41)switch(t){case g.MODE_NUMBER:return 14;case g.MODE_ALPHA_NUM:return 13;case g.MODE_8BIT_BYTE:return 16;case g.MODE_KANJI:return 12;default:throw new Error("mode:"+t)}else throw new Error("type:"+e)},getLostPoint:function(t){var e=t.getModuleCount(),n=0,r=0,i=0;for(r=0;r<e;r++)for(i=0;i<e;i++){for(var a=0,o=t.isDark(r,i),u=-1;u<=1;u++)if(!(r+u<0||e<=r+u))for(var s=-1;s<=1;s++)i+s<0||e<=i+s||u===0&&s===0||o===t.isDark(r+u,i+s)&&a++;a>5&&(n+=3+a-5)}for(r=0;r<e-1;r++)for(i=0;i<e-1;i++){var h=0;t.isDark(r,i)&&h++,t.isDark(r+1,i)&&h++,t.isDark(r,i+1)&&h++,t.isDark(r+1,i+1)&&h++,(h===0||h===4)&&(n+=3)}for(r=0;r<e;r++)for(i=0;i<e-6;i++)t.isDark(r,i)&&!t.isDark(r,i+1)&&t.isDark(r,i+2)&&t.isDark(r,i+3)&&t.isDark(r,i+4)&&!t.isDark(r,i+5)&&t.isDark(r,i+6)&&(n+=40);for(i=0;i<e;i++)for(r=0;r<e-6;r++)t.isDark(r,i)&&!t.isDark(r+1,i)&&t.isDark(r+2,i)&&t.isDark(r+3,i)&&t.isDark(r+4,i)&&!t.isDark(r+5,i)&&t.isDark(r+6,i)&&(n+=40);var L=0;for(i=0;i<e;i++)for(r=0;r<e;r++)t.isDark(r,i)&&L++;var p=Math.abs(100*L/e/e-50)/5;return n+=p*10,n}};W.exports=l});var O=d((At,$)=>{$.exports={L:1,M:0,Q:3,H:2}});var q=d((pt,z)=>{var R=O();function m(t,e){this.totalCount=t,this.dataCount=e}m.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]];m.getRSBlocks=function(t,e){var n=m.getRsBlockTable(t,e);if(n===void 0)throw new Error("bad rs block @ typeNumber:"+t+"/errorCorrectLevel:"+e);for(var r=n.length/3,i=[],a=0;a<r;a++)for(var o=n[a*3+0],u=n[a*3+1],s=n[a*3+2],h=0;h<o;h++)i.push(new m(u,s));return i};m.getRsBlockTable=function(t,e){switch(e){case R.L:return m.RS_BLOCK_TABLE[(t-1)*4+0];case R.M:return m.RS_BLOCK_TABLE[(t-1)*4+1];case R.Q:return m.RS_BLOCK_TABLE[(t-1)*4+2];case R.H:return m.RS_BLOCK_TABLE[(t-1)*4+3];default:return}};z.exports=m});var et=d((Pt,tt)=>{function j(){this.buffer=[],this.length=0}j.prototype={get:function(t){var e=Math.floor(t/8);return(this.buffer[e]>>>7-t%8&1)==1},put:function(t,e){for(var n=0;n<e;n++)this.putBit((t>>>e-n-1&1)==1)},getLengthInBits:function(){return this.length},putBit:function(t){var e=Math.floor(this.length/8);this.buffer.length<=e&&this.buffer.push(0),t&&(this.buffer[e]|=128>>>this.length%8),this.length++}};tt.exports=j});var at=d((Dt,it)=>{var ht=X(),B=Z(),ft=b(),rt=q(),nt=et();function E(t,e){this.typeNumber=t,this.errorCorrectLevel=e,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}E.prototype={addData:function(t){var e=new ht(t);this.dataList.push(e),this.dataCache=null},isDark:function(t,e){if(t<0||this.moduleCount<=t||e<0||this.moduleCount<=e)throw new Error(t+","+e);return this.modules[t][e]},getModuleCount:function(){return this.moduleCount},make:function(){if(this.typeNumber<1){var t=1;for(t=1;t<40;t++){for(var e=rt.getRSBlocks(t,this.errorCorrectLevel),n=new nt,r=0,i=0;i<e.length;i++)r+=e[i].dataCount;for(var a=0;a<this.dataList.length;a++){var o=this.dataList[a];n.put(o.mode,4),n.put(o.getLength(),B.getLengthInBits(o.mode,t)),o.write(n)}if(n.getLengthInBits()<=r*8)break}this.typeNumber=t}this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(t,e){this.moduleCount=this.typeNumber*4+17,this.modules=new Array(this.moduleCount);for(var n=0;n<this.moduleCount;n++){this.modules[n]=new Array(this.moduleCount);for(var r=0;r<this.moduleCount;r++)this.modules[n][r]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(t,e),this.typeNumber>=7&&this.setupTypeNumber(t),this.dataCache===null&&(this.dataCache=E.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,e)},setupPositionProbePattern:function(t,e){for(var n=-1;n<=7;n++)if(!(t+n<=-1||this.moduleCount<=t+n))for(var r=-1;r<=7;r++)e+r<=-1||this.moduleCount<=e+r||(0<=n&&n<=6&&(r===0||r===6)||0<=r&&r<=6&&(n===0||n===6)||2<=n&&n<=4&&2<=r&&r<=4?this.modules[t+n][e+r]=!0:this.modules[t+n][e+r]=!1)},getBestMaskPattern:function(){for(var t=0,e=0,n=0;n<8;n++){this.makeImpl(!0,n);var r=B.getLostPoint(this);(n===0||t>r)&&(t=r,e=n)}return e},createMovieClip:function(t,e,n){var r=t.createEmptyMovieClip(e,n),i=1;this.make();for(var a=0;a<this.modules.length;a++)for(var o=a*i,u=0;u<this.modules[a].length;u++){var s=u*i,h=this.modules[a][u];h&&(r.beginFill(0,100),r.moveTo(s,o),r.lineTo(s+i,o),r.lineTo(s+i,o+i),r.lineTo(s,o+i),r.endFill())}return r},setupTimingPattern:function(){for(var t=8;t<this.moduleCount-8;t++)this.modules[t][6]===null&&(this.modules[t][6]=t%2===0);for(var e=8;e<this.moduleCount-8;e++)this.modules[6][e]===null&&(this.modules[6][e]=e%2===0)},setupPositionAdjustPattern:function(){for(var t=B.getPatternPosition(this.typeNumber),e=0;e<t.length;e++)for(var n=0;n<t.length;n++){var r=t[e],i=t[n];if(this.modules[r][i]===null)for(var a=-2;a<=2;a++)for(var o=-2;o<=2;o++)Math.abs(a)===2||Math.abs(o)===2||a===0&&o===0?this.modules[r+a][i+o]=!0:this.modules[r+a][i+o]=!1}},setupTypeNumber:function(t){for(var e=B.getBCHTypeNumber(this.typeNumber),n,r=0;r<18;r++)n=!t&&(e>>r&1)===1,this.modules[Math.floor(r/3)][r%3+this.moduleCount-8-3]=n;for(var i=0;i<18;i++)n=!t&&(e>>i&1)===1,this.modules[i%3+this.moduleCount-8-3][Math.floor(i/3)]=n},setupTypeInfo:function(t,e){for(var n=this.errorCorrectLevel<<3|e,r=B.getBCHTypeInfo(n),i,a=0;a<15;a++)i=!t&&(r>>a&1)===1,a<6?this.modules[a][8]=i:a<8?this.modules[a+1][8]=i:this.modules[this.moduleCount-15+a][8]=i;for(var o=0;o<15;o++)i=!t&&(r>>o&1)===1,o<8?this.modules[8][this.moduleCount-o-1]=i:o<9?this.modules[8][15-o-1+1]=i:this.modules[8][15-o-1]=i;this.modules[this.moduleCount-8][8]=!t},mapData:function(t,e){for(var n=-1,r=this.moduleCount-1,i=7,a=0,o=this.moduleCount-1;o>0;o-=2)for(o===6&&o--;;){for(var u=0;u<2;u++)if(this.modules[r][o-u]===null){var s=!1;a<t.length&&(s=(t[a]>>>i&1)===1);var h=B.getMask(e,r,o-u);h&&(s=!s),this.modules[r][o-u]=s,i--,i===-1&&(a++,i=7)}if(r+=n,r<0||this.moduleCount<=r){r-=n,n=-n;break}}}};E.PAD0=236;E.PAD1=17;E.createData=function(t,e,n){for(var r=rt.getRSBlocks(t,e),i=new nt,a=0;a<n.length;a++){var o=n[a];i.put(o.mode,4),i.put(o.getLength(),B.getLengthInBits(o.mode,t)),o.write(i)}for(var u=0,s=0;s<r.length;s++)u+=r[s].dataCount;if(i.getLengthInBits()>u*8)throw new Error("code length overflow. ("+i.getLengthInBits()+">"+u*8+")");for(i.getLengthInBits()+4<=u*8&&i.put(0,4);i.getLengthInBits()%8!==0;)i.putBit(!1);for(;!(i.getLengthInBits()>=u*8||(i.put(E.PAD0,8),i.getLengthInBits()>=u*8));)i.put(E.PAD1,8);return E.createBytes(i,r)};E.createBytes=function(t,e){for(var n=0,r=0,i=0,a=new Array(e.length),o=new Array(e.length),u=0;u<e.length;u++){var s=e[u].dataCount,h=e[u].totalCount-s;r=Math.max(r,s),i=Math.max(i,h),a[u]=new Array(s);for(var L=0;L<a[u].length;L++)a[u][L]=255&t.buffer[L+n];n+=s;var p=B.getErrorCorrectPolynomial(h),ot=new ft(a[u],p.getLength()-1),y=ot.mod(p);o[u]=new Array(p.getLength()-1);for(var P=0;P<o[u].length;P++){var Q=P+y.getLength()-o[u].length;o[u][P]=Q>=0?y.get(Q):0}}for(var H=0,C=0;C<e.length;C++)H+=e[C].totalCount;for(var k=new Array(H),S=0,D=0;D<r;D++)for(var M=0;M<e.length;M++)D<a[M].length&&(k[S++]=a[M][D]);for(var c=0;c<i;c++)for(var w=0;w<e.length;w++)c<o[w].length&&(k[S++]=o[w][c]);return k};it.exports=E});var lt=at(),gt=O();window.qrcode=function(t,e){var n=new lt(t||0,gt[e||"M"]);return{addData:function(r){n.addData(String(r))},make:function(){n.make()},getModuleCount:function(){return n.getModuleCount()},isDark:function(r,i){return n.isDark(r,i)},createSvgTag:function(r){r=r||{};for(var i=n.getModuleCount(),a=r.margin==null?2:r.margin,o=i+a*2,u="",s=0;s<i;s++)for(var h=0;h<i;h++)n.isDark(s,h)&&(u+="M"+(h+a)+" "+(s+a)+"h1v1h-1z");return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+o+" "+o+'" shape-rendering="crispEdges" width="100%" height="100%"><rect width="'+o+'" height="'+o+'" fill="#fff"/><path d="'+u+'" fill="#000"/></svg>'}}};})();
+</script>
+<style>
+:root{--t:#f5f7fb;--m:#8d99ae;--a:#4f9dff;--a2:#7c5cff;--ok:#30d158;--warn:#ffd60a;--bad:#ff453a;--g:rgba(255,255,255,.065);--gb:rgba(255,255,255,.11);--e:cubic-bezier(.2,.9,.2,1);--sp:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#000;color:var(--t);font:16px/1.35 -apple-system,"SF Pro Text",system-ui,sans-serif;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:var(--t)}
+.aura{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;z-index:0;pointer-events:none}.aura i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.28;will-change:transform;animation:drift 26s ease-in-out infinite alternate}
+.aura i:nth-child(1){background:var(--a2);left:-30vmax;top:-30vmax}.aura i:nth-child(2){background:var(--a);right:-35vmax;top:20vh;animation-delay:-8s}.aura i:nth-child(3){background:#12b5a5;left:-10vmax;bottom:-40vmax;animation-delay:-14s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+#app{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;padding-top:env(safe-area-inset-top);max-width:680px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 6px}
+header h1{margin:0;font-size:32px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,#fff,#a9c8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pills{display:flex;gap:6px}.pill{font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--g);border:1px solid var(--gb);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--m);transition:.3s}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+main{position:relative;flex:1;overflow:hidden}
+.view{position:absolute;top:0;right:0;bottom:0;left:0;overflow-y:auto;padding:6px 14px 120px;opacity:0;transform:translateX(34px) scale(.985);pointer-events:none;transition:opacity .38s var(--e),transform .5s var(--e);-webkit-overflow-scrolling:touch}
+.view.on{opacity:1;transform:none;pointer-events:auto}.view.prev{transform:translateX(-34px) scale(.985)}
+.g,.card{background:var(--g);border:1px solid var(--gb);border-radius:22px;backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5)}
+.card{padding:14px;margin-bottom:12px}
+h3{margin:20px 6px 8px;font-size:12px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:.09em}
+.hint{color:var(--m);font-size:13.5px;padding:4px 6px}
+button{-webkit-user-select:none;user-select:none;transition:transform .18s var(--sp),background .25s,opacity .2s}button:active{transform:scale(.95)}
+.btn{border:1px solid var(--gb);border-radius:16px;padding:13px;background:var(--g);font-weight:600}.btn.p{background:linear-gradient(135deg,var(--a),var(--a2));border:0;box-shadow:0 8px 24px -8px var(--a2)}.btn:disabled{opacity:.35}.btn.on{background:rgba(79,157,255,.25);border-color:var(--a)}.w{width:100%}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+input:not([type]),input[type=password],input[type=text],select,textarea{width:100%;border:1px solid var(--gb);background:rgba(0,0,0,.35);border-radius:14px;padding:12px;font-size:16px;outline:none}input:focus,textarea:focus{border-color:var(--a)}
+.seg{display:flex;background:rgba(0,0,0,.4);border:1px solid var(--gb);border-radius:14px;padding:3px;gap:2px}.seg button{flex:1;border:0;background:none;padding:10px 6px;border-radius:11px;font-weight:600;font-size:14px}.seg button.on{background:rgba(255,255,255,.14)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips button{white-space:nowrap;border:1px solid var(--gb);border-radius:99px;padding:9px 15px;background:var(--g)}.chips button.on{background:linear-gradient(135deg,var(--a),var(--a2));border:0}
+/* radar */
+.radar{position:relative;aspect-ratio:1;max-width:340px;margin:6px auto 12px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,rgba(79,157,255,.12),rgba(0,0,0,.2) 70%)}
+.rings i{position:absolute;top:0;right:0;bottom:0;left:0;margin:auto;width:20%;height:20%;border-radius:50%;border:1.5px solid rgba(79,157,255,.6);animation:ping 3.6s var(--e) infinite;opacity:0}.rings i:nth-child(2){animation-delay:1.2s}.rings i:nth-child(3){animation-delay:2.4s}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(5);opacity:0}}
+.sweep{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 290deg,rgba(79,157,255,.38) 360deg);animation:spin 3.2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.core{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--a),var(--a2));font-size:30px;box-shadow:0 0 40px var(--a2)}
+.blip{position:absolute;transform:translate(-50%,-50%);background:var(--g);border:1px solid var(--gb);border-radius:18px;padding:7px 9px;text-align:center;opacity:.5;animation:pop .6s var(--sp) both}.blip span{font-size:24px;display:block}.blip small{font-size:10.5px;display:block;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blip.on{opacity:1;box-shadow:0 0 22px rgba(48,209,88,.45);border-color:var(--ok)}.blip.sel{outline:2px solid var(--a)}@keyframes pop{from{transform:translate(-50%,-50%) scale(0)}}
+.rlabel{position:absolute;bottom:9%;left:0;right:0;text-align:center;font-size:12px;color:var(--m)}
+.row{display:flex;align-items:center;gap:12px;width:100%;border-radius:20px;padding:13px 14px;margin-bottom:8px;text-align:left;border:1px solid var(--gb);background:var(--g);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.row .ic{font-size:26px}.row .nm{flex:1;font-weight:600}.row small{display:block;color:var(--m);font-weight:400}.dot{width:10px;height:10px;border-radius:50%;background:#555;transition:.3s}.dot.on{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+/* preview + laser */
+#pv{position:relative;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--gb);margin:10px 0}#pv video{width:100%;display:block;max-height:34vh;object-fit:contain}
+#laser{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,#ff3b5c 40%,transparent 72%);box-shadow:0 0 24px #ff3b5c;opacity:0;transition:opacity .35s;pointer-events:none}#laser.on{opacity:1;transition:opacity .05s}
+.pvs{position:absolute;left:8px;bottom:8px;font-size:12px;padding:3px 9px;border-radius:99px;background:#000a;font-variant-numeric:tabular-nums}
+#pad{height:150px;border-radius:20px;border:1.5px dashed var(--gb);touch-action:none;display:flex;align-items:center;justify-content:center;color:var(--m);background:rgba(0,0,0,.25)}
+/* drop */
+.dz{position:relative;height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#dcard{width:104px;height:104px;border-radius:22px;touch-action:none;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,rgba(79,157,255,.35),rgba(124,92,255,.35));border:1px solid var(--gb);box-shadow:0 14px 34px -10px #000;background-size:cover;background-position:center;cursor:grab}
+.pres img{width:100%;border-radius:14px;max-height:26vh;object-fit:contain;background:#000}.pn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pn button{font-size:26px;padding:20px}
+.act{display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:22px;padding:20px 8px;position:relative;border:1px solid var(--gb);background:var(--g);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);font-weight:600}.act b{font-size:36px}.act i{position:absolute;top:8px;right:12px;font-style:normal;color:var(--bad)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:92%;max-width:420px;display:flex;padding:6px;border-radius:26px;background:rgba(20,22,30,.62);border:1px solid var(--gb);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--m);font-size:11px;font-weight:600;padding:8px 4px;position:relative;z-index:1}nav button span{display:block;font-size:22px}nav button.on{color:#fff}
+#ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:20px;background:rgba(255,255,255,.13);transition:transform .5s var(--sp)}
+#sheet,#ask{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);animation:fade .25s}@keyframes fade{from{opacity:0}}
+.box{width:100%;max-width:560px;border-radius:30px 30px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:90%;overflow:auto;background:rgba(24,26,36,.86);border:1px solid var(--gb);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);animation:rise .5s var(--sp)}@keyframes rise{from{transform:translateY(60%)}}
+.qr{background:#fff;border-radius:18px;padding:9px;width:200px;margin:12px auto}.qr svg{width:100%;display:block}.code{font:800 36px ui-monospace,Menlo,monospace;letter-spacing:.18em;text-align:center}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;z-index:60;max-width:92%;background:rgba(30,32,44,.8);border:1px solid var(--gb);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);animation:drop .45s var(--sp)}@keyframes drop{from{transform:translate(-50%,-140%)}}
+#fly{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5)}#fly .fc{width:78vw;max-width:320px;border-radius:28px;padding:14px;text-align:center;background:rgba(30,32,44,.85);border:1px solid var(--gb);box-shadow:0 0 80px rgba(79,157,255,.5);animation:fly .85s var(--sp)}
+#fly img{width:100%;border-radius:18px;max-height:46vh;object-fit:contain}@keyframes fly{from{transform:translateY(90vh) scale(.5) rotate(-8deg);opacity:0}}
+/* DISPLAY */
+#tv{position:fixed;top:0;right:0;bottom:0;left:0;background:#000;z-index:10}#stage{display:flex;height:100%}.slot{height:100%;position:relative;overflow:hidden;transition:width .45s var(--e);border-right:1px solid #1b2236;touch-action:none}
+.view2{position:absolute;top:0;right:0;bottom:0;left:0;background:#05070d}.view2 video,.view2 iframe,.view2 img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border:0;background:#000;object-fit:contain;display:none}
+.note{position:absolute;top:0;right:0;bottom:0;left:0;padding:5%;font-size:3vw;white-space:pre-wrap;overflow:auto;display:none}.lbl{position:absolute;left:12px;bottom:10px;font-size:13px;background:#000a;padding:4px 11px;border-radius:99px;backdrop-filter:blur(10px)}
+.empty{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;color:#2d3a5a;font-size:3.4vw;font-weight:700}
+#cur{position:absolute;width:24px;height:24px;margin:-12px;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,#ff3b5c 45%,transparent 72%);box-shadow:0 0 24px #ff3b5c;display:none;pointer-events:none;transition:transform .15s}
+.rip{position:fixed;width:30px;height:30px;margin:-15px;border-radius:50%;border:2px solid #fff;pointer-events:none;animation:rip .6s var(--e) forwards;z-index:12}@keyframes rip{to{transform:scale(3);opacity:0}}
+#pair{position:absolute;right:16px;top:16px;padding:16px;text-align:center;width:250px;border-radius:24px;z-index:13}#pair .qr{width:160px}
+#hud{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:14;transition:opacity .4s;align-items:center}#hud.h{opacity:0;pointer-events:none}#hud .pill,#hud button{background:rgba(20,22,30,.7);border:1px solid var(--gb);border-radius:99px;padding:7px 12px;font-size:13px}
+#tvgo{position:absolute;top:0;right:0;bottom:0;left:0;z-index:20;background:#05070d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2vh}
+.tvt{font-size:5vh;font-weight:800}.tvl{font-size:2.4vh;color:#8d99ae;min-height:3vh}.tvqr{width:46vh;height:46vh;padding:1.6vh;margin:1.5vh auto;border-radius:2vh;background:#fff}.tvqr svg{width:100%;height:100%;display:block}
+#tvgo .code{font-size:7vh}.tvh{font-size:2.6vh;margin:1vh 0}.tvu{font-size:1.8vh;color:#8d99ae;word-break:break-all;margin-bottom:2vh}#tvgo .btn{font-size:2.4vh;padding:1.6vh 3vh;margin:0 1vh}
+#tvWhy{position:absolute;left:0;right:0;bottom:0;z-index:30;padding:2vh 3vw;background:rgba(80,20,24,.96);font-size:2.2vh;display:flex;align-items:center}#tvWhy span{flex:1;margin-right:2vw}#tvWhy button{font-size:2.2vh;padding:1.2vh 2.4vh}
+#hud>*{margin-right:6px}#pair .tvloc{font-size:12px;color:var(--m);margin-top:4px}
+input[type=range]{accent-color:var(--a)}
+.dpw{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#05070d;border:1px solid var(--gb);touch-action:none;margin-top:8px}
+.dpw video,.dpw img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:contain;opacity:.55}.dpw canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;touch-action:none}
+.dpw .off{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;color:var(--m);font-size:14px;pointer-events:none}
+.cols{display:flex;gap:10px;align-items:center;margin-top:10px}.cd{width:38px;height:38px;border-radius:50%;border:3px solid transparent;padding:0}.cd.on{border-color:#fff;transform:scale(1.14);box-shadow:0 0 16px currentColor}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.deck button{font-size:19px;padding:16px 4px}
+#ink{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:8;pointer-events:none}
+#inv{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);animation:fade .25s}
+.pills{flex-wrap:wrap;justify-content:flex-end;max-width:64%}.pill{font-size:11.5px;padding:4px 9px}#qInfo{white-space:pre-line}
+.fld{margin-top:8px}.fld label{display:flex;gap:8px;align-items:center;font-size:14px}.fld input[type=checkbox]{width:20px;height:20px}
+#err{position:fixed;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:70;padding:12px 14px;border-radius:16px;font-size:13px;line-height:1.35;background:rgba(80,20,24,.92);border:1px solid rgba(255,69,58,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.why{margin:0 14px 8px;padding:10px 12px;border-radius:14px;background:rgba(255,69,58,.12);border:1px solid rgba(255,69,58,.4);font-size:13px;line-height:1.35}.why .btn{display:block;margin-top:8px;padding:8px 14px}
+.bm{display:flex;align-items:center;justify-content:center;text-align:left;padding:10px 8px;position:relative}.bm b{font-size:20px;margin-right:6px}.bm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.bm i{position:absolute;top:4px;right:8px;font-style:normal;color:var(--bad)}
+.view2 video{-webkit-transform:translateZ(0);transform:translateZ(0);will-change:transform}
+.fb{position:absolute;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6%;background:#0b1220}.fb>*{margin:1.2vh 0}.fbh{font-size:4vh;font-weight:800}.fbw{font-size:2.4vh;color:#8d99ae;max-width:80%}
+.fb a{display:inline-block;text-decoration:none;color:#fff;font-size:3vh;padding:2vh 4vh;border-radius:2vh;background:linear-gradient(135deg,#4f9dff,#7c5cff)}
+.ext{position:absolute;right:10px;top:10px;z-index:3;font-size:13px;padding:6px 12px;border-radius:99px;background:rgba(20,22,30,.8);border:1px solid rgba(255,255,255,.15);color:#fff;text-decoration:none}
+.paused .aura i,.paused .sweep,.paused .rings i{animation-play-state:paused}
+@supports not (aspect-ratio:1){.radar{width:300px;height:300px}}
+.lite .aura,.lite .rings,.lite .sweep{display:none}.lite *,.lite *:before,.lite *:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+.lite .g,.lite .card,.lite .row,.lite .act,.lite .pill,.lite nav,.lite .box,.lite #toast{background:#141a26}.lite .view,.lite .slot{transition:none}.lite .rip{animation:rip .6s forwards!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="aura"><i></i><i></i><i></i></div>
+
+<div id="app">
+ <header><h1>Jednota</h1><div class="pills"><span id="q" class="pill" hidden></span><span id="pth" class="pill" hidden></span><span id="net" class="pill">offline</span></div></header>
+ <div id="netWhy" class="why" hidden><span id="whyTxt"></span><button class="btn" id="netRetry">↻ Znovu připojit</button></div>
+ <main id="main">
+  <!-- ZAŘÍZENÍ -->
+  <section class="view on" id="v-dev">
+   <div class="radar g" id="radar"><div class="rings"><i></i><i></i><i></i></div><div class="sweep"></div><div id="blips"></div><button class="core" id="addBtn" aria-label="Přidat zařízení">＋</button><div class="rlabel" id="rlabel"></div></div>
+   <button class="btn w" id="invBtn">🔗 Pozvat přes odkaz</button>
+   <h3>Moje zařízení</h3><div id="devList"></div>
+   <h3>Přijaté</h3><div id="inbox"><div class="hint">Zprávy, schránky a soubory od ostatních se zobrazí tady.</div></div>
+   <h3>Tento přístroj</h3>
+   <div class="card"><input id="myName" placeholder="Název tohoto zařízení">
+    <button class="btn p w" style="margin-top:10px" id="toDisp">🖥 Přepnout na přídavný displej</button>
+    <div class="hint">Tablet, druhý notebook nebo TV se jedním klepnutím promění na displej pro ostatní. Chytrá TV se do režimu displeje přepne sama.</div>
+    <div class="hint" id="myLoc" style="padding:10px 6px 0">📍 Zjišťuji polohu…</div>
+    <div class="fld"><label><input type="checkbox" id="shareLoc"> Sdílet polohu se spárovanými zařízeními</label></div>
+    <div class="g2 fld"><button class="btn" id="locRef">📍 Aktualizovat polohu</button><label style="justify-content:center"><input type="checkbox" id="liteTgl"> Úsporný vzhled</label></div></div>
+   <h3>Síť a spojení přes internet</h3>
+   <div class="card"><div class="hint" style="padding:0 0 6px">STUN (Google, Cloudflare) a veřejný TURN PeerJS jsou výchozí. Přes mobilní operátory a přísné firewally (CGNAT) je potřeba TURN relay. Nastavení platí i pro režim displeje na tomto zařízení.</div>
+    <div class="fld"><label><input type="checkbox" id="useOR"> Starý veřejný Open Relay (dnes často nefunguje)</label></div>
+    <div class="fld"><input id="turnUrl" placeholder="Vlastní TURN URL, např. turn:standard.relay.metered.ca:80?transport=tcp, turns:standard.relay.metered.ca:443?transport=tcp"></div>
+    <div class="g2 fld"><input id="turnUser" placeholder="Uživatel"><input id="turnCred" type="password" autocomplete="off" placeholder="Heslo / klíč"></div>
+    <div class="fld"><label><input type="checkbox" id="forceRel"> Vynutit relay (test – vždy přes TURN)</label></div>
+    <div class="g2 fld"><button class="btn" id="netTest">🧪 Otestovat TURN</button><button class="btn p" id="netSave">Uložit a restartovat</button></div>
+    <div class="hint" id="netRes"></div></div>
+  </section>
+
+  <!-- CAST -->
+  <section class="view" id="v-cast">
+   <div class="chips" id="chips"></div>
+   <div id="castNone" class="hint">Vyber zařízení nahoře, nebo ho nejdřív přidej.</div>
+
+   <div id="castDisp" hidden>
+    <div class="seg" id="modeSeg"><button data-m="ext">🖥 Přídavný displej</button><button data-m="split" class="on">◧ Split A/B</button></div>
+    <div id="extHint" class="hint" hidden>Pro skutečné <b>rozšíření</b> plochy si v počítači vytvoř virtuální monitor (Windows: Virtual Display Driver, macOS: BetterDisplay, nebo HDMI „dummy“ zástrčka) – objeví se v nabídce sdílení. Bez něj zrcadlíš obrazovku nebo okno.</div>
+    <div class="seg" id="slotSeg" style="margin-top:8px"><button class="on" data-s="A">⬅ Levá půlka</button><button data-s="B">Pravá půlka ➡</button></div>
+    <h3>Poslat na displej</h3>
+    <div class="g2"><button class="btn p" id="bScr">🖥 Obrazovka / okno</button><button class="btn p" id="bCam">📷 Kamera</button></div>
+    <p class="hint" id="cap"></p>
+    <div class="seg" id="qSeg"><button data-q="ultra">📶 Maximum</button><button data-q="balanced">⚖️ Vyvážený</button><button data-q="eco">📱 Mobil / Eko</button></div>
+    <div class="fld"><label><input type="checkbox" id="autoQ" checked> Automaticky podle sítě a ztráty paketů</label></div>
+    <div class="hint" id="qInfo"></div>
+    <div id="pv" hidden><video id="pvV" muted playsinline autoplay></video><i id="laser"></i><div class="pvs" id="pvStat">čekám…</div></div>
+    <div class="card" style="margin-top:10px"><input id="url" placeholder="Web nebo YouTube odkaz">
+     <div class="g2" style="margin-top:8px"><input id="bmN" placeholder="Název záložky"><input id="bmI" placeholder="Ikona 🌐" maxlength="4"></div>
+     <select id="bmM" style="margin-top:8px"><option value="auto">Zobrazit: automaticky (rámeček / nové okno)</option><option value="frame">Vždy v rámečku</option><option value="blank">Vždy v novém okně</option></select>
+     <div class="g2" style="margin-top:8px"><button class="btn p" id="bUrl">🌐 Zobrazit</button><button class="btn" id="bmAdd">⭐ Uložit záložku</button></div>
+     <div class="hint">Některé weby zakazují vložení do rámečku. Displej pak nabídne otevření v novém okně.</div>
+     <div class="g2" id="bmList" style="margin-top:8px"></div></div>
+    <div class="card"><textarea id="note" rows="2" placeholder="Poznámka na velkou obrazovku"></textarea><button class="btn w" style="margin-top:8px" id="bNote">📝 Zobrazit</button></div>
+    <button class="btn w" id="bClr">⏹ Vyčistit půlku</button>
+    <h3>Rozložení</h3>
+    <div class="g3" id="lay"><button class="btn" data-r="50">50/50</button><button class="btn" data-r="70">70/30</button><button class="btn" data-r="30">30/70</button><button class="btn" data-r="100">Celá levá</button><button class="btn" data-r="0">Celá pravá</button><button class="btn" id="bSw">⇄ Prohodit</button></div>
+    <h3>Media Deck</h3>
+    <div class="card"><div class="deck"><button class="btn" id="mBack">⏪ 10</button><button class="btn p" id="mPlay">⏯</button><button class="btn" id="mFwd">10 ⏩</button></div>
+     <div style="display:flex;gap:12px;align-items:center;margin-top:10px"><button class="btn" id="mMute" style="padding:10px 16px">🔊</button><input type="range" id="vol" min="0" max="100" value="80" style="flex:1"></div>
+     <div class="hint">Ovládá vybranou půlku: živý přenos, YouTube i videa. Převíjení nejde u živého přenosu.</div></div>
+    <h3>Laserové ukazovátko</h3><div id="pad">Veď prstem</div>
+    <h3>Kreslení přes obraz</h3>
+    <div class="card"><button class="btn w" id="drawTgl">✏️ Kreslit: vypnuto</button>
+     <div class="cols" id="cols"><button class="cd on" data-c="#ff3b5c" style="background:#ff3b5c;color:#ff3b5c" aria-label="červená"></button><button class="cd" data-c="#ffd60a" style="background:#ffd60a;color:#ffd60a" aria-label="žlutá"></button><button class="cd" data-c="#30d158" style="background:#30d158;color:#30d158" aria-label="zelená"></button><span style="flex:1"></span><button class="btn" id="inkClr">🧽 Vymazat tahy</button></div>
+     <div class="dpw" id="dpw"><video id="dV" muted playsinline autoplay hidden></video><img id="dI" hidden alt=""><canvas id="dC"></canvas><div class="off" id="dOff">Zapni „Kreslit“ a kresli prstem</div></div></div>
+    <h3>Presenter</h3>
+    <div class="card pres"><button class="btn w" id="bSlides">🎞 Vybrat snímky (fotky / exporty)</button><input type="file" id="slideIn" accept="image/*" multiple hidden>
+     <div id="pres" hidden style="margin-top:10px"><img id="pCur"><div style="display:flex;justify-content:space-between;margin:8px 4px;color:var(--m)"><b id="pNum" style="color:#fff"></b><span id="pTime">00:00</span><span>Další ▸</span></div><img id="pNext" style="max-height:10vh;opacity:.6"><div class="pn"><button class="btn" id="pPrev">◀</button><button class="btn p" id="pFwd">▶</button></div></div></div>
+   </div>
+
+   <div id="castDev" hidden>
+    <div class="card"><textarea id="txt" rows="3" placeholder="Text nebo odkaz"></textarea><button class="btn p w" style="margin-top:8px" id="bTxt">Odeslat</button></div>
+    <button class="btn w" id="bClip">📋 Poslat moji schránku jedním klepnutím</button>
+   </div>
+
+   <div id="castDrop" hidden>
+    <h3>Continuity Drop</h3>
+    <div class="card dz g" id="dz"><div id="dcard" hidden></div><button class="btn" id="bPick">Vybrat fotku / soubor</button><input type="file" id="file" hidden></div>
+    <p class="hint">Švihni kartu prstem nahoru – přeletí na vybrané zařízení.</p>
+   </div>
+   <button class="btn w" style="margin-top:18px;color:var(--bad)" id="forget" hidden>Zapomenout toto zařízení</button>
+  </section>
+
+  <!-- AKCE -->
+  <section class="view" id="v-act">
+   <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:10px 6px">Rychlé akce</h3><button class="btn" id="editAct">✎</button></div>
+   <div class="g2" id="acts"></div>
+   <div class="card" style="margin-top:12px"><b>Nová akce</b>
+    <div class="g2" style="margin-top:8px"><input id="aIc" placeholder="Emoji 💡" maxlength="4"><input id="aNm" placeholder="Název"></div>
+    <select id="aTp" style="margin-top:8px"><option value="hook">Webhook (HTTPS požadavek)</option><option value="link">Odkaz / zkratka v jiné appce</option></select>
+    <input id="aUr" placeholder="https://…  nebo  shortcuts://run-shortcut?name=Světla" style="margin-top:8px">
+    <button class="btn p w" style="margin-top:8px" id="aAdd">Přidat</button>
+    <p class="hint">Webhook: Home Assistant, IFTTT, Shelly Cloud, Make… Odkaz: iOS Zkratky, appka výrobce nebo web.</p></div>
+   <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:14px 6px 8px">Webové záložky</h3><button class="btn" id="editBm">✎</button></div>
+   <div class="g2" id="bmListAct"></div>
+   <p class="hint">Záložky se ukládají v tomto zařízení (přidáš je v Castu u displeje). Klepnutím se otevřou v novém okně.</p>
+  </section>
+ </main>
+ <nav id="tabs"><i id="ind"></i><button class="on" data-t="dev"><span>📡</span>Zařízení</button><button data-t="cast"><span>🪄</span>Cast</button><button data-t="act"><span>⚡</span>Akce</button></nav>
+</div>
+
+<div id="sheet" hidden><div class="box">
+ <b style="font-size:22px">Přidat zařízení</b>
+ <p class="hint">Naskenuj QR foťákem druhého zařízení, nebo na něm zadej kód. Pak jen potvrď.</p>
+ <div class="qr" id="myQr"></div><div class="code" id="myCode"></div>
+ <h3>Nebo zadej kód druhého zařízení</h3>
+ <div class="g2"><input id="joinCode" placeholder="KÓD" maxlength="6" style="text-transform:uppercase;font-weight:800;letter-spacing:.2em"><button class="btn p" id="joinBtn">Připojit</button></div>
+ <button class="btn w" style="margin-top:12px" id="closeSheet">Hotovo</button>
+</div></div>
+<div id="ask" hidden><div class="box"><b id="askT" style="font-size:21px"></b><div class="g2" style="margin-top:16px"><button class="btn" id="askNo">Odmítnout</button><button class="btn p" id="askYes">Povolit</button></div></div></div>
+<div id="inv" hidden><div class="box"><b style="font-size:22px">Pozvat přes odkaz</b>
+ <p class="hint">Odkaz pošli kamarádovi. Po otevření se k tobě připojí sám, bez QR i potvrzování. Platí 24 hodin a jen pro jedno zařízení. Tvoje zařízení musí být online.</p>
+ <input id="invUrl" readonly><div class="g2" style="margin-top:10px"><button class="btn p" id="invShare">Sdílet</button><button class="btn" id="invCopy">Kopírovat</button></div>
+ <button class="btn w" style="margin-top:10px" id="invClose">Hotovo</button></div></div>
+<div id="fly" hidden><div class="fc"><div id="flyBody"></div><b id="flyT" style="display:block;margin:8px 0"></b><button class="btn p w" id="flyOk">Hotovo</button></div></div>
+<div id="toast" hidden></div>
+<div id="err" hidden></div>
+<label style="position:fixed;opacity:0;pointer-events:none;left:-99px"><input type="checkbox" switch id="hx"></label>
+
+<!-- DISPLAY MODE -->
+<div id="tv" hidden>
+ <div id="stage"><div class="slot" id="sA"></div><div class="slot" id="sB"></div></div><div id="cur"></div><canvas id="ink"></canvas>
+ <div id="hud"><span class="pill" id="hms">– ms</span><span class="pill" id="hfps">– fps</span><button id="hQr">＋ Párovat</button><button id="hFs">⛶</button><button id="hExit">✕</button></div>
+ <div id="pair" class="g"><b>📺 <span id="pairName"></span></b><div class="tvloc" id="pairLoc"></div><div class="qr" id="pairQr"></div><div class="code" id="pairCode"></div><div style="font-size:12px;color:var(--m);margin-top:6px">Jednota → Přidat zařízení</div></div>
+ <div id="tvgo"><div class="tvt">📺 <span id="tvName"></span></div><div class="tvl" id="tvLoc"></div>
+  <div class="qr tvqr" id="tvQr"></div><div class="code" id="tvCode"></div>
+  <div class="tvh">Naskenuj QR foťákem v mobilu</div><div class="tvu" id="tvUrl"></div>
+  <div><button class="btn p" id="tvStart">▶ Celá obrazovka + zvuk</button><button class="btn" id="tvExit">Zpět na normální režim</button></div></div>
+ <div id="tvWhy" hidden><span></span><button class="btn p" id="tvRetry">↻ Znovu připojit</button></div>
+</div>
+
+<script>var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+(function () {
+    var E = Element.prototype;
+    if (!E.append)
+        E.append = function () { for (var i = 0; i < arguments.length; i++) {
+            var n = arguments[i];
+            this.appendChild(typeof n === 'string' ? document.createTextNode(n) : n);
+        } };
+    if (!E.closest)
+        E.closest = function (q) { var e = this; while (e && e.nodeType === 1) {
+            if ((e.matches || e.webkitMatchesSelector).call(e, q))
+                return e;
+            e = e.parentNode;
+        } return null; };
+    if (!Object.values)
+        Object.values = function (o) { return Object.keys(o).map(function (k) { return o[k]; }); };
+    if (!Object.assign)
+        Object.assign = function (t) { for (var i = 1; i < arguments.length; i++) {
+            var s = arguments[i];
+            for (var k in s)
+                if (Object.prototype.hasOwnProperty.call(s, k))
+                    t[k] = s[k];
+        } return t; };
+    if (!String.prototype.padStart)
+        String.prototype.padStart = function (n, c) { var s = String(this); c = c || ' '; while (s.length < n)
+            s = c + s; return s; };
+    if (!Array.prototype.includes)
+        Array.prototype.includes = function (x) { return this.indexOf(x) >= 0; };
+    if (!window.RTCPeerConnection && window.webkitRTCPeerConnection)
+        window.RTCPeerConnection = window.webkitRTCPeerConnection;
+})();
+let _errShown = 0;
+function showErr(t) { const e = document.getElementById('err'); if (!e)
+    return; _errShown++; e.hidden = false; e.textContent = '⚠ ' + t + ' (klepni pro skrytí)'; e.onclick = () => e.hidden = true; }
+addEventListener('error', e => showErr((e.message || 'Chyba skriptu') + (e.lineno ? ' [řádek ' + e.lineno + ']' : '')));
+addEventListener('unhandledrejection', e => { const r = e.reason; showErr('Chyba: ' + (r && r.message || r)); });
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = { get: (k, d) => { try {
+        const v = JSON.parse(localStorage.getItem(k));
+        return v == null ? d : v;
+    }
+    catch (_a) {
+        return d;
+    } }, set: (k, v) => { try {
+        localStorage.setItem(k, JSON.stringify(v));
+    }
+    catch (_a) { } } };
+const KEY = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', rnd = n => Array.from({ length: n }, () => KEY[Math.random() * KEY.length | 0]).join('');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const UA = navigator.userAgent, mob = /iPhone|Android.*Mobile/.test(UA), tabl = /iPad|Android(?!.*Mobile)/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const TV_UA = /Tizen|Web0S|webOS|SmartTV|SMART-TV|HbbTV|NetCast|VIDAA|BRAVIA|AFT[TMBS]|CrKey|Roku|AppleTV|GoogleTV|Android ?TV|MiTV|Xbox/i;
+const isTVua = TV_UA.test(UA) && !/Mobile/.test(UA);
+function detectTV() {
+    if (isTVua)
+        return true;
+    let big = false, noTouch = false, noPtr = false;
+    try {
+        big = Math.max(screen.width, screen.height) >= 1280 && innerWidth >= 1100;
+        noTouch = !(navigator.maxTouchPoints > 0) && !('ontouchstart' in window);
+        noPtr = matchMedia('(any-pointer:none)').matches || matchMedia('(pointer:none)').matches;
+    }
+    catch (e) { }
+    return big && noTouch && noPtr;
+}
+const modeSaved = LS.get('mode', null), autoTV = modeSaved === null && detectTV(), isDisp = autoTV || modeSaved === 'tv' || modeSaved === 'display';
+const liteSaved = LS.get('lite', null), lite = liteSaved !== null ? !!liteSaved : (isDisp || isTVua || (navigator.hardwareConcurrency || 4) <= 2);
+document.documentElement.className += (lite ? ' lite' : '') + (isDisp ? ' tvm' : '');
+const myIcon = () => isDisp ? '📺' : mob ? '📱' : tabl ? '📲' : '💻';
+let me = LS.get('me', null);
+if (!me) {
+    me = { id: 'lbx' + rnd(6), name: /iPhone/.test(UA) ? 'iPhone' : /iPad/.test(UA) ? 'iPad' : /Android/.test(UA) ? 'Android' : /Mac/.test(UA) ? 'Mac' : 'Počítač' };
+    LS.set('me', me);
+}
+let devs = LS.get('devs', {});
+Object.values(devs).forEach(d => { if (d.type === 'tv')
+    d.type = 'display'; if (d.type === 'phone')
+    d.type = 'device'; });
+let acts = LS.get('acts', []), sel = null, slot = 'A', editing = false, tvRatio = 50, manualTs = 0, quality = LS.get('q', 'ultra'), autoQ = LS.get('autoQ', true), showPair = false, wantWake = false;
+const conns = new Map(), calls = {}, inbox = [];
+const myCode = () => me.id.slice(3), joinUrl = () => location.origin + location.pathname + '#join=' + myCode();
+const ok = id => { const c = conns.get(id); return !!(c && c.open && c.ok); };
+const pendingInv = {};
+let invites = LS.get('inv', {});
+const hello = id => ({ t: 'hello', name: me.name, type: isDisp ? 'display' : 'device', icon: myIcon(), loc: locTxt(), inv: (id && pendingInv[id]) || undefined });
+function makeInvite() { const now = Date.now(); Object.keys(invites).forEach(k => { if (invites[k] < now)
+    delete invites[k]; }); const k = rnd(8); invites[k] = now + 864e5; LS.set('inv', invites); return location.origin + location.pathname + '#g=' + myCode() + '.' + k; }
+function useInvite(k) { if (k && invites[k] && invites[k] > Date.now()) {
+    delete invites[k];
+    LS.set('inv', invites);
+    return true;
+} return false; }
+// ---------- UX helpery ----------
+function hap(p = 8) { try {
+    if (navigator.vibrate)
+        navigator.vibrate(p);
+    else
+        $('#hx').parentNode.click();
+}
+catch (e) { } }
+document.addEventListener('pointerdown', e => { if (e.target.closest('button,.row,.blip'))
+    hap(8); }, { passive: true });
+function toast(t) { const e = $('#toast'); e.hidden = false; e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; e.textContent = t; clearTimeout(toast.h); toast.h = setTimeout(() => e.hidden = true, 3000); }
+function drawQR(el, t) { try {
+    const q = qrcode(0, 'M');
+    q.addData(t);
+    q.make();
+    el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+}
+catch (e) { } }
+function wake() {
+    return __awaiter(this, void 0, void 0, function* () { try {
+        if (wantWake && !wake.l && navigator.wakeLock) {
+            wake.l = yield navigator.wakeLock.request('screen');
+            wake.l.addEventListener('release', () => wake.l = null);
+        }
+        else if (!wantWake && wake.l) {
+            yield wake.l.release();
+            wake.l = null;
+        }
+    }
+    catch (e) { } });
+}
+const T = ['dev', 'cast', 'act'];
+function tab(t) {
+    const i = T.indexOf(t);
+    T.forEach((n, j) => { const v = $('#v-' + n); v.classList.toggle('on', j === i); v.classList.toggle('prev', j < i); });
+    $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    $('#ind').style.transform = `translateX(${i * 100}%)`;
+    tab.cur = t;
+}
+$$('#tabs button').forEach(b => b.onclick = () => tab(b.dataset.t));
+tab('dev');
+{
+    let sx = 0, sy = 0;
+    const m = $('#main');
+    m.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    m.addEventListener('touchend', e => {
+        if (e.target.closest('#pad,#dcard,input,textarea,.chips'))
+            return;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 80 && Math.abs(dy) < 45) {
+            const i = T.indexOf(tab.cur);
+            tab(T[clamp(i + (dx < 0 ? 1 : -1), 0, 2)]);
+            hap(6);
+        }
+    }, { passive: true });
+}
+// ================= SPOJENÍ (PeerJS: cloud jen na handshake, data a video jdou P2P) =================
+let peer, idTries = 0, firstOpen = true, onCall = () => { };
+const SRV_DEF = { host: '0.peerjs.com', port: 443, path: '/', secure: true };
+function srvList() {
+    const l = [SRV_DEF], h = String((LS.get('net', {}) || {}).sig || '').trim();
+    if (h) {
+        const m = h.replace(/^(wss?|https?):\/\//i, '').match(/^([^:\/]+)(?::(\d+))?(\/.*)?$/);
+        if (m)
+            l.push({ host: m[1], port: +m[2] || 443, path: ((m[3] || '/') + '/').replace(/\/+$/, '/'), secure: !/^(ws|http):\/\//i.test(h) });
+    }
+    return l;
+}
+let srvIdx = 0, failN = 0, openT = 0, startedAt = 0, diagAt = 0;
+const WHY = { network: 'Nelze se spojit se signalizačním serverem – síť je nedostupná nebo server neodpovídá.', 'socket-error': 'Chyba WebSocketu – spojení se serverem bylo odmítnuto nebo přerušeno.', 'socket-closed': 'WebSocket se zavřel (server nebo síť přerušily spojení).', 'server-error': 'Signalizační server vrátil chybu.', 'ssl-unavailable': 'Server nemá dostupné SSL/HTTPS.', 'browser-incompatible': 'Prohlížeč nepodporuje WebRTC (starší TV).', webrtc: 'Chyba WebRTC.' };
+function setWhy(t) { const el = $('#netWhy'), tv = $('#tvWhy'); if (el) {
+    el.hidden = !t || isDisp;
+    $('#whyTxt').textContent = t || '';
+} if (tv) {
+    tv.hidden = !t || !isDisp;
+    tv.querySelector('span').textContent = t || '';
+} }
+function netState(s) { const n = $('#net'); n.textContent = { on: 'online', re: 'obnovuji…', off: 'offline' }[s]; n.className = 'pill' + (s === 'on' ? ' ok' : s === 're' ? ' warn' : ''); if (s === 'on')
+    setWhy(''); }
+function tmo(p, ms) { return new Promise((res, rej) => { const t = setTimeout(() => rej(new Error('timeout')), ms); p.then(v => { clearTimeout(t); res(v); }, e => { clearTimeout(t); rej(e); }); }); }
+function probeSrv(s) {
+    return __awaiter(this, void 0, void 0, function* () {
+        const o = { http: false, ws: false }, base = (s.secure ? 'https://' : 'http://') + s.host + ':' + s.port + s.path;
+        try {
+            yield tmo(fetch(base + 'peerjs/id', { cache: 'no-store', mode: 'no-cors' }).then(() => { o.http = true; }), 6000);
+        }
+        catch (e) { }
+        try {
+            yield tmo(new Promise((res, rej) => { const w = new WebSocket((s.secure ? 'wss://' : 'ws://') + s.host + ':' + s.port + s.path + 'peerjs?key=peerjs&id=probe' + rnd(6) + '&token=' + rnd(8)); w.onopen = () => { o.ws = true; try {
+                w.close();
+            }
+            catch (x) { } res(); }; w.onerror = () => rej(new Error('ws')); w.onclose = () => res(); }), 6000);
+        }
+        catch (e) { }
+        return o;
+    });
+}
+function diagnose() {
+    return __awaiter(this, void 0, void 0, function* () {
+        if (Date.now() - diagAt < 15000)
+            return;
+        diagAt = Date.now();
+        const l = srvList(), s = l[srvIdx % l.length];
+        setWhy('Zjišťuji příčinu… (' + s.host + ')');
+        const r = yield probeSrv(s);
+        let t;
+        if (navigator.onLine === false)
+            t = 'Zařízení nemá připojení k internetu (Wi-Fi / kabel).';
+        else if (!r.http)
+            t = 'Server není dostupný přes HTTPS (síť, DNS nebo certifikát). Zkontroluj na TV datum a čas – špatný čas způsobuje chyby SSL.';
+        else if (!r.ws)
+            t = 'Server odpovídá, ale WebSocket je blokovaný (firewall, proxy nebo starší prohlížeč TV).';
+        else
+            t = 'Server i WebSocket fungují, ale spojení selhalo – zkouším znovu.';
+        if (!peer || !peer.open)
+            setWhy(t + ' [' + s.host + ']');
+    });
+}
+function failSrv(why) { failN++; if (why)
+    setWhy(why); if (failN >= 2 && srvList().length > 1) {
+    srvIdx++;
+    failN = 0;
+} diagnose(); }
+function retryNow() { failN = 0; if (srvList().length > 1)
+    srvIdx++; try {
+    peer && peer.destroy();
+}
+catch (e) { } peer = null; netState('re'); setWhy('Připojuji…'); setTimeout(initPeer, 200); }
+function initPeer() {
+    clearTimeout(openT);
+    startedAt = Date.now();
+    if (typeof Peer === 'undefined') {
+        netState('off');
+        setWhy('Knihovna PeerJS se nenačetla (CDN je blokovaná, chybí internet, nebo starší prohlížeč). Zkus „Znovu připojit“.');
+        if (!initPeer.w) {
+            initPeer.w = 1;
+            showErr('Knihovna PeerJS se nenačetla. Otevři Jednotu z hostované adresy (např. GitHub Pages) s internetem.');
+        }
+        return;
+    }
+    if (!window.RTCPeerConnection) {
+        netState('off');
+        setWhy('Prohlížeč nepodporuje WebRTC (RTCPeerConnection) – na tomto zařízení spojení nefunguje.');
+        return;
+    }
+    const l = srvList(), cur = l[srvIdx % l.length];
+    try {
+        peer = new Peer(me.id, { host: cur.host, port: cur.port, path: cur.path, secure: cur.secure, config: netCfg(), debug: 0, pingInterval: 4000 });
+    }
+    catch (e) {
+        peer = null;
+        netState('off');
+        setWhy('Spojení se nepodařilo spustit: ' + String(e && e.message || e).replace(/\.$/, '') + '. Prostředí blokuje síť/WebRTC.');
+        return;
+    }
+    netState('re');
+    const me0 = peer;
+    openT = setTimeout(() => { if (peer === me0 && !me0.open) {
+        failSrv('Timeout: signalizační server ' + cur.host + ' neodpověděl do 12 s.');
+        try {
+            me0.destroy();
+        }
+        catch (x) { }
+        setTimeout(initPeer, 1500);
+    } }, 12000);
+    peer.on('open', () => { clearTimeout(openT); idTries = 0; failN = 0; netState('on'); Object.keys(devs).forEach(connect); if (firstOpen) {
+        firstOpen = false;
+        hashJoin();
+    } reviveCalls(); });
+    peer.on('disconnected', () => { netState('re'); try {
+        peer.reconnect();
+    }
+    catch (e) { } });
+    peer.on('close', () => netState('off'));
+    peer.on('error', e => {
+        const ty = e && e.type;
+        if (ty === 'unavailable-id') {
+            if (++idTries < 6)
+                setTimeout(() => { try {
+                    peer.destroy();
+                }
+                catch (x) { } initPeer(); }, 2000);
+            else {
+                me.id = 'lbx' + rnd(6);
+                LS.set('me', me);
+                location.reload();
+            }
+        }
+        else if (ty === 'peer-unavailable') {
+            if (Date.now() - manualTs < 9000)
+                toast('Zařízení není online / špatný kód');
+        }
+        else {
+            netState(ty === 'browser-incompatible' ? 'off' : 're');
+            failSrv((WHY[ty] || ('Chyba: ' + (e && e.message || ty))) + ' [' + cur.host + ']');
+        }
+    });
+    peer.on('connection', c => setup(c));
+    peer.on('call', c => onCall(c));
+}
+initPeer();
+$('#netRetry').onclick = $('#tvRetry').onclick = retryNow;
+function connect(id) { if (!peer)
+    return; const o = conns.get(id); if (o && (o.open || Date.now() - (o.ts || 0) < 8000))
+    return; if (o)
+    try {
+        o.close();
+    }
+    catch (e) { } const c = peer.connect(id, { reliable: true }); c.out = true; c.ts = Date.now(); setup(c); }
+function setup(c) {
+    const old = conns.get(c.peer);
+    if (old && old !== c && old.open)
+        old.close();
+    conns.set(c.peer, c);
+    c.on('open', () => c.send(hello(c.peer)));
+    c.on('data', m => onData(c, m));
+    c.on('close', () => { if (conns.get(c.peer) === c)
+        conns.delete(c.peer); ui(); softReconnect(c.peer); });
+    c.on('error', () => { });
+}
+function trust(c) { const m = c.meta || {}; devs[c.peer] = { name: m.name || 'Zařízení', type: m.type || 'device', icon: m.icon || '📱', loc: m.loc || '' }; LS.set('devs', devs); c.ok = true; ui(); }
+let askQ = [];
+function ask(c) { askQ.push(c); if (askQ.length === 1)
+    nextAsk(); }
+function nextAsk() { const c = askQ[0]; if (!c) {
+    $('#ask').hidden = true;
+    return;
+} $('#askT').textContent = 'Povolit zařízení „' + c.meta.name + '“?'; $('#ask').hidden = false; hap([10, 30, 10]); }
+$('#askYes').onclick = () => { const c = askQ.shift(); trust(c); c.send({ t: 'ok' }); afterOk(c); nextAsk(); };
+$('#askNo').onclick = () => { const c = askQ.shift(); c.send({ t: 'deny' }); setTimeout(() => c.close(), 300); nextAsk(); };
+function afterOk(c) { c.pongAt = Date.now(); if (isDisp)
+    c.send({ t: 'state', ratio: tvRatio, ar: innerWidth / innerHeight }); setTimeout(pathTick, 1500); reviveCalls(); ui(); }
+function onData(c, m) {
+    if (m.t === 'hello') {
+        c.meta = { name: String(m.name).slice(0, 30), type: m.type === 'display' ? 'display' : 'device', icon: String(m.icon || '📱').slice(0, 4), loc: String(m.loc || '').slice(0, 90) };
+        if (devs[c.peer]) {
+            trust(c);
+            c.send({ t: 'ok' });
+            afterOk(c);
+        }
+        else if (!c.out) {
+            if (useInvite(m.inv)) {
+                trust(c);
+                c.send({ t: 'ok' });
+                afterOk(c);
+                toast('Připojeno: ' + c.meta.name);
+            }
+            else
+                ask(c);
+        }
+        return;
+    }
+    if (m.t === 'ok') {
+        delete pendingInv[c.peer];
+        trust(c);
+        if (c.out)
+            toast('Připojeno: ' + c.meta.name);
+        hap([10, 40, 10]);
+        afterOk(c);
+        return;
+    }
+    if (m.t === 'deny') {
+        toast('Druhá strana připojení odmítla');
+        c.close();
+        return;
+    }
+    if (!c.ok)
+        return;
+    c.pongAt = Date.now();
+    if (m.t === 'ping')
+        c.send({ t: 'pong', ts: m.ts });
+    else if (m.t === 'pong') {
+        c.rtt = Math.round(performance.now() - m.ts);
+        ui();
+    }
+    else if (m.t === 'state') {
+        tvRatio = m.ratio;
+        if (m.ar)
+            setAR(m.ar);
+        ui();
+    }
+    else if (m.t === 'msg') {
+        pushInbox({ from: c.meta.name, text: String(m.v) });
+        ui();
+        toast('📩 ' + c.meta.name);
+        hap([15, 30, 15]);
+    }
+    else if (m.t === 'clip') {
+        const v = String(m.v);
+        pushInbox({ from: c.meta.name, text: v, clip: 1 });
+        navigator.clipboard.writeText(v).then(() => toast('📋 Schránka od ' + c.meta.name + ' vložena')).catch(() => toast('📋 Schránka od ' + c.meta.name + ' – klepni na Kopírovat'));
+        ui();
+        hap([15, 30, 15]);
+    }
+    else if (m.t === 'file') {
+        const u = URL.createObjectURL(new Blob([m.data], { type: m.type }));
+        pushInbox({ from: c.meta.name, file: u, name: m.name, img: /^image\//.test(m.type) });
+        flyIn(u, m.name, c.meta.name, /^image\//.test(m.type));
+        ui();
+    }
+    else if (m.t === 'draw' && isDisp)
+        inkDraw(m);
+    else if (m.t === 'touch')
+        onTouch(m);
+    else if (m.t === 'stat')
+        onStat(m);
+    else if (m.t === 'cmd' && isDisp)
+        tvCmd(m);
+}
+function hashJoin() {
+    const g = location.hash.match(/g=([A-Za-z0-9]{6})\.([A-Za-z0-9]{8})/);
+    if (g) {
+        history.replaceState(null, '', location.pathname + location.search);
+        const id = 'lbx' + g[1].toUpperCase();
+        if (id === me.id)
+            return toast('To je tvůj vlastní odkaz');
+        pendingInv[id] = g[2].toUpperCase();
+        manualTs = Date.now();
+        connect(id);
+        toast('Připojuji se…');
+        return;
+    }
+    const m = location.hash.match(/join=([A-Za-z0-9]{6})/);
+    if (m) {
+        history.replaceState(null, '', location.pathname + location.search);
+        joinCode(m[1]);
+    }
+}
+function joinCode(code) { if (!peer)
+    return toast('Spojení není dostupné (knihovna se nenačetla)'); code = code.toUpperCase(); if (code === myCode())
+    return toast('To je tvůj vlastní kód'); manualTs = Date.now(); connect('lbx' + code); toast('Čekám na potvrzení na druhém zařízení…'); }
+// --- Smart Auto-Reconnect: heartbeat + visibilitychange ---
+function softReconnect(id) { setTimeout(() => { if (devs[id] && peer && peer.open && !ok(id))
+    connect(id); }, 1200); }
+function heal() {
+    if (!peer || peer.destroyed) {
+        if (Date.now() - startedAt > 7000)
+            initPeer();
+        return;
+    }
+    if (peer.disconnected) {
+        netState('re');
+        try {
+            peer.reconnect();
+        }
+        catch (e) { }
+        return;
+    }
+    Object.keys(devs).forEach(id => { const c = conns.get(id); if (!c || !c.open)
+        connect(id); });
+    reviveCalls();
+}
+setInterval(() => { if (document.visibilityState === 'visible')
+    heal(); }, 4000);
+setInterval(() => { const now = Date.now(); conns.forEach(c => { if (!(c.ok && c.open))
+    return; c.send({ t: 'ping', ts: performance.now() }); if (c.pongAt && now - c.pongAt > 9000) {
+    try {
+        c.close();
+    }
+    catch (e) { }
+} }); }, 3000);
+function wakeUp() {
+    heal();
+    conns.forEach(c => c.ok && c.open && c.send({ t: 'ping', ts: performance.now() }));
+    setTimeout(() => { conns.forEach(c => { if (c.ok && c.open && Date.now() - (c.pongAt || 0) > 4000)
+        try {
+            c.close();
+        }
+        catch (e) { } }); heal(); }, 2500);
+    wake();
+}
+document.addEventListener('visibilitychange', () => { document.documentElement.classList.toggle('paused', document.hidden); if (document.visibilityState === 'visible')
+    wakeUp(); });
+addEventListener('pageshow', e => { if (e.persisted)
+    wakeUp(); });
+addEventListener('online', wakeUp);
+addEventListener('focus', wakeUp);
+function reviveCalls() {
+    Object.keys(calls).forEach(k => {
+        const x = calls[k];
+        if (!x || !x.stream.active || !ok(x.to) || Date.now() - x.t < 10000)
+            return;
+        const st = x.call.peerConnection && x.call.peerConnection.connectionState;
+        if (x.call.open && st !== 'failed' && st !== 'closed' && st !== 'disconnected')
+            return;
+        try {
+            x.call.close();
+        }
+        catch (e) { }
+        const call = peer.call(x.to, x.stream, { metadata: { slot: k, name: me.name }, sdpTransform: sdpTune });
+        calls[k] = { call, stream: x.stream, to: x.to, t: Date.now() };
+        tune(call, quality);
+    });
+}
+// ================= SÍŤ: STUN/TURN, adaptivní kvalita, typ spojení =================
+function netCfg(o) {
+    const n = Object.assign({ or: false, url: '', user: '', cred: '', force: false }, LS.get('net', {}), o || {});
+    const ice = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }];
+    ice.push({ urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' });
+    if (n.or)
+        ice.push({ urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turns:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' });
+    const urls = String(n.url || '').split(/[\s,]+/).filter(u => /^(turns?|stuns?):/i.test(u));
+    if (urls.length)
+        ice.push(n.user || n.cred ? { urls, username: n.user, credential: n.cred } : { urls });
+    return { iceServers: ice, iceTransportPolicy: n.force ? 'relay' : 'all', iceCandidatePoolSize: 2 };
+}
+const Q = { ultra: { name: 'Maximum (Wi-Fi)', fps: 60, br: 12e6, abr: 32e4, sc: 1, w: 1920, h: 1080, hint: 'detail', deg: 'maintain-resolution', lbl: 'Maximum: až 1080p/4K, 60 FPS, až 12–15 Mb/s video + stereo 320 kb/s (≈ 5,4 GB/h)' },
+    balanced: { name: 'Vyvážený', fps: 30, br: 4e6, abr: 192e3, sc: 1, w: 1600, h: 900, hint: 'motion', deg: 'balanced', lbl: 'Vyvážený: 30 FPS, až 4 Mb/s, audio 192 kb/s (≈ 1,8 GB/h)' },
+    eco: { name: 'Mobil / Eko', fps: 24, br: 8e5, abr: 96e3, sc: 2, w: 1280, h: 720, hint: 'detail', deg: 'maintain-framerate', lbl: 'Mobilní data / Eko: 24 FPS, ≈ 0,8 Mb/s, poloviční rozlišení (≈ 0,4 GB/h)' } };
+const RANK = { eco: 0, balanced: 1, ultra: 2 }, qos = { loss: 0, rtt: null, kbps: null, good: 0, bad: 0 };
+if (!Q[quality])
+    quality = 'ultra';
+function netHint() { const n = navigator.connection; if (!n)
+    return {}; return { cell: n.type === 'cellular', slow: ['slow-2g', '2g', '3g'].includes(n.effectiveType), save: !!n.saveData, type: n.type, eff: n.effectiveType }; }
+function pathShort(c) { return c && c.path ? { lan: 'P2P · LAN', p2p: 'P2P', relay: 'Relay' }[c.path] : ''; }
+function pathOf(pc) {
+    return __awaiter(this, void 0, void 0, function* () {
+        const rep = yield pc.getStats(), m = {};
+        let pair = null;
+        rep.forEach(r => m[r.id] = r);
+        rep.forEach(r => { if (r.type === 'transport' && r.selectedCandidatePairId)
+            pair = m[r.selectedCandidatePairId]; });
+        if (!pair)
+            rep.forEach(r => { if (r.type === 'candidate-pair' && r.nominated && r.state === 'succeeded')
+                pair = r; });
+        if (!pair)
+            return null;
+        const l = m[pair.localCandidateId], r2 = m[pair.remoteCandidateId];
+        if (!l || !r2)
+            return null;
+        const t = [l.candidateType, r2.candidateType];
+        return { path: t.includes('relay') ? 'relay' : (t[0] === 'host' && t[1] === 'host') ? 'lan' : 'p2p', net: l.networkType };
+    });
+}
+function pathTick() {
+    return __awaiter(this, void 0, void 0, function* () { for (const c of [...conns.values()]) {
+        if (!(c.ok && c.open) || !c.peerConnection)
+            continue;
+        try {
+            const r = yield pathOf(c.peerConnection);
+            if (r) {
+                c.path = r.path;
+                c.net = r.net;
+            }
+        }
+        catch (e) { }
+    } ui(); qInfo(); });
+}
+setInterval(pathTick, 5000);
+function applyQ(call) {
+    const q = Q[quality];
+    try {
+        call.peerConnection.getSenders().forEach(s => {
+            if (!s.track)
+                return;
+            const p = s.getParameters();
+            if (!p.encodings || !p.encodings.length)
+                p.encodings = [{}];
+            const e = p.encodings[0];
+            if (s.track.kind === 'audio') {
+                e.maxBitrate = q.abr;
+                try {
+                    e.networkPriority = 'high';
+                }
+                catch (x) { }
+            }
+            else {
+                let br = q.br;
+                if (quality === 'ultra') {
+                    const w = (s.track.getSettings && s.track.getSettings().width) || 0;
+                    if (w > 2200)
+                        br = 15e6;
+                }
+                e.maxFramerate = q.fps;
+                e.maxBitrate = br;
+                e.scaleResolutionDownBy = q.sc;
+                p.degradationPreference = q.deg;
+                try {
+                    s.track.contentHint = q.hint;
+                }
+                catch (x) { }
+                s.track.applyConstraints({ frameRate: { ideal: q.fps, max: q.fps } }).catch(() => { });
+            }
+            s.setParameters(p).catch(() => { });
+        });
+    }
+    catch (e) { }
+}
+// SDP: preferuj H.264 High / VP9 / AV1, Opus stereo 320 kb/s bez DTX, vyšší strop a rychlý start datového toku
+function sdpTune(sdp) {
+    try {
+        const L = sdp.split('\r\n'), rt = {}, fm = {}, ap = {};
+        let m, i;
+        for (i = 0; i < L.length; i++) {
+            if (m = L[i].match(/^a=rtpmap:(\d+) ([\w-]+)\//))
+                rt[m[1]] = m[2].toUpperCase();
+            if (m = L[i].match(/^a=fmtp:(\d+) (.*)$/)) {
+                fm[m[1]] = m[2];
+                const a = m[2].match(/apt=(\d+)/);
+                if (a)
+                    ap[m[1]] = a[1];
+            }
+        }
+        let vi = -1;
+        for (i = 0; i < L.length; i++)
+            if (/^m=video /.test(L[i])) {
+                vi = i;
+                break;
+            }
+        if (vi >= 0) {
+            const pr = L[vi].split(' '), head = pr.slice(0, 3);
+            let pts = pr.slice(3);
+            const rank = pt => {
+                const b = ap[pt] != null ? ap[pt] : pt, c = rt[b] || '', f = fm[b] || '';
+                let r = { H264: 1, VP9: 2, AV1: 3, AV1X: 3, VP8: 4 }[c];
+                if (r == null)
+                    r = 9;
+                if (c === 'H264') {
+                    const pl = (f.match(/profile-level-id=([0-9a-f]{2})/i) || [])[1];
+                    r += (pl && pl.toLowerCase() === '64') ? -.3 : (pl && pl.toLowerCase() === '4d') ? -.1 : 0;
+                    if (/packetization-mode=0/.test(f))
+                        r += .2;
+                }
+                return r + (ap[pt] != null ? .01 : 0);
+            };
+            pts = pts.map((p, ix) => ({ p, r: rank(p), ix })).sort((a, b) => a.r - b.r || a.ix - b.ix).map(o => o.p);
+            L[vi] = head.concat(pts).join(' ');
+        }
+        for (const pt in rt)
+            if (rt[pt] === 'OPUS') {
+                const kv = {};
+                (fm[pt] || '').split(';').forEach(x => { const q = x.split('='); if (q[0].trim())
+                    kv[q[0].trim()] = q[1]; });
+                kv.stereo = '1';
+                kv['sprop-stereo'] = '1';
+                kv.maxaveragebitrate = '320000';
+                kv.maxplaybackrate = '48000';
+                kv.useinbandfec = '1';
+                kv.usedtx = '0';
+                const line = 'a=fmtp:' + pt + ' ' + Object.keys(kv).map(k => kv[k] == null ? k : k + '=' + kv[k]).join(';');
+                let at = -1;
+                for (i = 0; i < L.length; i++)
+                    if (L[i].indexOf('a=fmtp:' + pt + ' ') === 0) {
+                        at = i;
+                        break;
+                    }
+                if (at >= 0)
+                    L[at] = line;
+                else
+                    for (i = 0; i < L.length; i++)
+                        if (L[i].indexOf('a=rtpmap:' + pt + ' ') === 0) {
+                            L.splice(i + 1, 0, line);
+                            break;
+                        }
+            }
+        const X = ';x-google-start-bitrate=6000;x-google-min-bitrate=3000;x-google-max-bitrate=15000', VC = { VP8: 1, VP9: 1, H264: 1, AV1: 1, AV1X: 1 };
+        for (const pt in rt) {
+            if (!VC[rt[pt]])
+                continue;
+            let at = -1;
+            for (i = 0; i < L.length; i++)
+                if (L[i].indexOf('a=fmtp:' + pt + ' ') === 0) {
+                    at = i;
+                    break;
+                }
+            if (at >= 0) {
+                if (L[at].indexOf('x-google') < 0)
+                    L[at] += X;
+            }
+            else
+                for (i = 0; i < L.length; i++)
+                    if (L[i].indexOf('a=rtpmap:' + pt + ' ') === 0) {
+                        L.splice(i + 1, 0, 'a=fmtp:' + pt + ' ' + X.slice(1));
+                        break;
+                    }
+        }
+        return L.join('\r\n');
+    }
+    catch (e) {
+        return sdp;
+    }
+}
+function vidC() {
+    const q = Q[quality];
+    let w = q.w, h = q.h;
+    if (quality === 'ultra') {
+        const d = devicePixelRatio || 1;
+        w = Math.min(3840, Math.max(1920, Math.round(screen.width * d)));
+        h = Math.min(2160, Math.max(1080, Math.round(screen.height * d)));
+    }
+    return { frameRate: { ideal: q.fps, max: q.fps }, width: { ideal: w, max: 3840 }, height: { ideal: h, max: 2160 } };
+}
+const audC = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 2, sampleRate: 48000, sampleSize: 16 };
+function tune(call) { setTimeout(() => applyQ(call), 1200); setTimeout(() => applyQ(call), 4000); }
+function hint(stream) { stream.getVideoTracks().forEach(t => { try {
+    t.contentHint = Q[quality].hint;
+}
+catch (e) { } }); }
+function setQuality(q, silent) { quality = q; LS.set('q', q); $$('#qSeg [data-q]').forEach(b => b.classList.toggle('on', b.dataset.q === q)); Object.values(calls).forEach(x => { hint(x.stream); applyQ(x.call); }); qInfo(); if (!silent)
+    hap(8); }
+function wantQ() {
+    const h = netHint(), relay = Object.values(calls).some(x => { const c = conns.get(x.to); return c && c.path === 'relay'; }), rt = qos.rtt || 0;
+    let w = 'ultra';
+    if (h.slow || h.save || qos.loss > .06 || rt > 220 || (qos.kbps && qos.kbps < 1500))
+        w = 'eco';
+    else if (h.cell || relay || qos.loss > .02 || rt > 90 || (qos.kbps && qos.kbps < 5000))
+        w = 'balanced';
+    return w;
+}
+function qosTick() {
+    return __awaiter(this, void 0, void 0, function* () {
+        const ks = Object.keys(calls);
+        if (!ks.length) {
+            qos.loss = 0;
+            qos.rtt = null;
+            qos.kbps = null;
+            qInfo();
+            return;
+        }
+        let loss = 0, rtt = null, kb = null;
+        for (const k of ks) {
+            const pc = calls[k] && calls[k].call.peerConnection;
+            if (!pc)
+                continue;
+            try {
+                (yield pc.getStats()).forEach(r => {
+                    if (r.type === 'remote-inbound-rtp' && r.kind === 'video') {
+                        if (r.fractionLost != null)
+                            loss = Math.max(loss, r.fractionLost);
+                        if (r.roundTripTime != null)
+                            rtt = Math.round(r.roundTripTime * 1000);
+                    }
+                    if (r.type === 'candidate-pair' && r.nominated && r.availableOutgoingBitrate)
+                        kb = Math.round(r.availableOutgoingBitrate / 1000);
+                });
+            }
+            catch (e) { }
+        }
+        qos.loss = loss;
+        qos.rtt = rtt;
+        qos.kbps = kb;
+        autoAdapt();
+        qInfo();
+    });
+}
+function autoAdapt() {
+    if (!autoQ || !Object.keys(calls).length)
+        return;
+    const w = wantQ();
+    if (RANK[w] < RANK[quality]) {
+        qos.bad++;
+        qos.good = 0;
+        if (qos.bad >= 2) {
+            qos.bad = 0;
+            setQuality(w, true);
+            toast('Auto: ' + Q[w].name);
+        }
+    }
+    else if (RANK[w] > RANK[quality]) {
+        qos.good++;
+        qos.bad = 0;
+        if (qos.good >= 6) {
+            qos.good = 0;
+            const up = ['eco', 'balanced', 'ultra'][RANK[quality] + 1];
+            setQuality(up, true);
+            toast('Auto: ' + Q[up].name);
+        }
+    }
+    else
+        qos.good = qos.bad = 0;
+}
+function qInfo() {
+    const h = netHint();
+    let n = h.type ? (h.type === 'cellular' ? '📱 mobilní ' + (h.eff || '') : h.type === 'wifi' ? '📶 Wi-Fi' : '🔌 ' + h.type) : (navigator.connection ? 'síť: ' + (h.eff || '?') : 'Safari typ sítě nehlásí – kvalita se měří podle ztráty paketů');
+    let live = '';
+    if (Object.keys(calls).length)
+        live = '\nZtráta ' + (qos.loss * 100).toFixed(1).replace('.', ',') + ' %' + (qos.rtt != null ? ' · RTT ' + qos.rtt + ' ms' : '') + (qos.kbps ? ' · odhad ' + (qos.kbps / 1000).toFixed(1).replace('.', ',') + ' Mb/s' : '');
+    const el = $('#qInfo');
+    if (el)
+        el.textContent = Q[quality].lbl + '\n' + n + live;
+}
+setInterval(qosTick, 4000);
+$$('#qSeg [data-q]').forEach(b => b.onclick = () => { autoQ = false; LS.set('autoQ', false); $('#autoQ').checked = false; setQuality(b.dataset.q); });
+$('#autoQ').checked = autoQ;
+$('#autoQ').onchange = e => { autoQ = e.target.checked; LS.set('autoQ', autoQ); if (autoQ)
+    setQuality(wantQ(), true); };
+if (navigator.connection)
+    navigator.connection.addEventListener('change', () => { wakeUp(); if (autoQ)
+        setQuality(wantQ(), true); qInfo(); });
+setQuality(autoQ ? wantQ() : quality, true);
+{
+    const n = LS.get('net', { or: false, url: '', user: '', cred: '', force: false });
+    $('#useOR').checked = !!n.or;
+    $('#turnUrl').value = n.url || '';
+    $('#turnUser').value = n.user || '';
+    $('#turnCred').value = n.cred || '';
+    $('#forceRel').checked = !!n.force;
+}
+const netForm = () => ({ or: $('#useOR').checked, url: $('#turnUrl').value.trim(), user: $('#turnUser').value.trim(), cred: $('#turnCred').value.trim(), force: $('#forceRel').checked });
+$('#netSave').onclick = () => { LS.set('net', netForm()); toast('Uloženo – restartuji spojení…'); setTimeout(() => location.reload(), 700); };
+$('#netTest').onclick = () => __awaiter(void 0, void 0, void 0, function* () {
+    const r = $('#netRes');
+    r.textContent = 'Testuji TURN (až 8 s)…';
+    let got = false, pc;
+    try {
+        pc = new RTCPeerConnection(netCfg(Object.assign(netForm(), { force: true })));
+        pc.createDataChannel('t');
+        pc.onicecandidate = e => { if (e.candidate && / typ relay /.test(e.candidate.candidate))
+            got = true; };
+        yield pc.setLocalDescription(yield pc.createOffer());
+        yield new Promise(res => { const t = setTimeout(res, 8000); pc.onicegatheringstatechange = () => { if (pc.iceGatheringState === 'complete') {
+            clearTimeout(t);
+            res();
+        } }; });
+    }
+    catch (e) { }
+    try {
+        pc.close();
+    }
+    catch (e) { }
+    r.textContent = got ? '✅ TURN funguje – relay adresa získána.' : '❌ Relay adresa nezískána. Zkontroluj URL/údaje, zkus jiný TURN, nebo je port blokovaný.';
+});
+// ================= UI =================
+function pushInbox(it) { inbox.unshift(it); while (inbox.length > 15) {
+    const o = inbox.pop();
+    if (o && o.file)
+        URL.revokeObjectURL(o.file);
+} }
+const ui = () => { if (ui.r)
+    return; ui.r = requestAnimationFrame(() => { ui.r = 0; render(); }); };
+function render() {
+    const ids = Object.keys(devs), on = ids.filter(ok).length;
+    const B = $('#blips');
+    B.innerHTML = '';
+    ids.forEach((id, i) => {
+        const a = -Math.PI / 2 + i * 2 * Math.PI / ids.length, b = document.createElement('button');
+        b.className = 'blip' + (ok(id) ? ' on' : '') + (id === sel ? ' sel' : '');
+        b.style.left = 50 + 37 * Math.cos(a) + '%';
+        b.style.top = 50 + 37 * Math.sin(a) + '%';
+        b.innerHTML = `<span>${esc(devs[id].icon || '📱')}</span><small>${esc(devs[id].name)}</small>`;
+        b.onclick = () => { sel = id; tab('cast'); render(); };
+        B.append(b);
+    });
+    $('#rlabel').textContent = ids.length ? (on ? on + ' online' : 'Hledám zařízení…') : 'Přidej první zařízení';
+    const L = $('#devList');
+    L.innerHTML = ids.length ? '' : '<div class="hint">Zatím nic. Klepni na ＋ v radaru.</div>';
+    ids.forEach(id => {
+        const d = devs[id], o = ok(id), c = conns.get(id), b = document.createElement('button');
+        b.className = 'row';
+        b.innerHTML = `<span class="ic">${esc(d.icon || '📱')}</span><span class="nm">${esc(d.name)}<small>${o ? (c.rtt != null ? c.rtt + ' ms' : 'online') + (c.path ? ' · ' + pathShort(c) : '') : 'offline'}${d.type === 'display' ? ' · displej' : ''}</small>${d.loc ? '<small>📍 ' + esc(d.loc) + '</small>' : ''}</span><i class="dot ${o ? 'on' : ''}"></i>`;
+        b.onclick = () => { sel = id; tab('cast'); render(); };
+        L.append(b);
+    });
+    const ch = $('#chips');
+    ch.innerHTML = '';
+    ids.forEach(id => { const b = document.createElement('button'); b.className = id === sel ? 'on' : ''; b.textContent = (devs[id].icon || '📱') + ' ' + devs[id].name + (ok(id) ? '' : ' · offline'); b.onclick = () => { sel = id; render(); }; ch.append(b); });
+    const d = sel && devs[sel];
+    $('#castNone').hidden = !!d;
+    $('#castDisp').hidden = !(d && d.type === 'display');
+    $('#castDev').hidden = !(d && d.type === 'device');
+    $('#castDrop').hidden = !d;
+    $('#forget').hidden = !d;
+    $$('#lay [data-r]').forEach(b => b.classList.toggle('on', +b.dataset.r === tvRatio));
+    const q = $('#q'), c = sel && conns.get(sel);
+    if (c && ok(sel) && c.rtt != null) {
+        q.hidden = false;
+        q.textContent = '● ' + c.rtt + ' ms';
+        q.className = 'pill ' + (c.rtt < 35 ? 'ok' : c.rtt < 90 ? 'warn' : 'bad');
+    }
+    else
+        q.hidden = true;
+    const pb = $('#pth');
+    if (c && ok(sel) && c.path) {
+        pb.hidden = false;
+        pb.textContent = ({ lan: '⚡ P2P · LAN', p2p: '🌐 P2P', relay: '🛰 Relay' })[c.path] + ((c.net === 'cellular' || netHint().cell) ? ' · 📱' : '');
+        pb.className = 'pill ' + (c.path === 'relay' ? 'warn' : 'ok');
+        pb.title = ({ lan: 'Přímé spojení v jedné síti', p2p: 'Přímé spojení přes internet (STUN)', relay: 'Přes vzdálený relay (TURN): vyšší latence, ale prochází firewallem a mobilní sítí' })[c.path];
+    }
+    else
+        pb.hidden = true;
+    const I = $('#inbox');
+    if (inbox.length) {
+        I.innerHTML = '';
+        inbox.slice(0, 15).forEach(i => {
+            const e = document.createElement('div');
+            e.className = 'card';
+            if (i.file)
+                e.innerHTML = `<small class="hint">${esc(i.from)}</small>${i.img ? `<img src="${i.file}" style="width:100%;border-radius:14px;margin:6px 0">` : ''}<br><a href="${i.file}" download="${esc(i.name)}" style="color:var(--a)">⬇ ${esc(i.name)}</a>`;
+            else {
+                e.innerHTML = `<small class="hint">${esc(i.from)}${i.clip ? ' · schránka' : ''}</small><div style="word-break:break-word;margin:4px 0"></div>`;
+                const dv = e.querySelector('div');
+                i.text.split(/(https?:\/\/\S+)/g).forEach(p => { if (/^https?:\/\//.test(p)) {
+                    const a = document.createElement('a');
+                    a.href = p;
+                    a.target = '_blank';
+                    a.rel = 'noopener';
+                    a.style.color = 'var(--a)';
+                    a.textContent = p;
+                    dv.append(a);
+                }
+                else
+                    dv.append(p); });
+                const cb = document.createElement('button');
+                cb.className = 'btn';
+                cb.textContent = 'Kopírovat';
+                cb.onclick = () => navigator.clipboard.writeText(i.text).then(() => toast('Zkopírováno'));
+                e.append(cb);
+            }
+            I.append(e);
+        });
+    }
+    if (isDisp) {
+        const n = [...conns.values()].filter(c => c.ok && c.open).length;
+        $('#pair').hidden = !$('#tvgo').hidden || (n > 0 && !showPair);
+        if (n > 0 && !$('#tvgo').hidden) {
+            $('#tvgo').hidden = true;
+            setWake();
+        }
+    }
+}
+$('#myName').value = me.name;
+$('#myName').onchange = e => { me.name = e.target.value.trim() || me.name; LS.set('me', me); conns.forEach(c => c.open && c.send(hello(c.peer))); };
+$('#addBtn').onclick = () => { $('#myCode').textContent = myCode(); drawQR($('#myQr'), joinUrl()); $('#sheet').hidden = false; };
+$('#closeSheet').onclick = () => $('#sheet').hidden = true;
+$('#joinBtn').onclick = () => { const c = $('#joinCode').value.trim(); if (c.length === 6) {
+    joinCode(c);
+    $('#sheet').hidden = true;
+} };
+$('#forget').onclick = () => { if (!sel)
+    return; const c = conns.get(sel); if (c)
+    c.close(); delete devs[sel]; LS.set('devs', devs); sel = null; ui(); };
+$('#toDisp').onclick = () => { LS.set('mode', 'display'); location.reload(); };
+$('#tvExit').onclick = $('#hExit').onclick = () => { LS.set('mode', 'phone'); location.reload(); };
+function flyIn(url, name, from, img) { const b = $('#flyBody'); b.innerHTML = img ? `<img src="${url}">` : '<div style="font-size:64px">📄</div>'; $('#flyT').textContent = (img ? '📷 ' : '') + name + ' – od ' + from; $('#fly').hidden = false; hap([20, 40, 20, 40, 30]); clearTimeout(flyIn.h); flyIn.h = setTimeout(() => $('#fly').hidden = true, 7000); }
+$('#flyOk').onclick = () => $('#fly').hidden = true;
+// --- Cast na displej ---
+const sendTo = m => { const c = conns.get(sel); if (!ok(sel)) {
+    toast('Zařízení je offline');
+    return false;
+} c.send(m); return true; };
+$$('#slotSeg button').forEach(b => b.onclick = () => { slot = b.dataset.s; $$('#slotSeg button').forEach(x => x.classList.toggle('on', x === b)); });
+$$('#modeSeg button').forEach(b => b.onclick = () => {
+    $$('#modeSeg button').forEach(x => x.classList.toggle('on', x === b));
+    const ext = b.dataset.m === 'ext';
+    $('#extHint').hidden = !ext;
+    if (ext) {
+        slot = 'A';
+        $$('#slotSeg button').forEach(x => x.classList.toggle('on', x.dataset.s === 'A'));
+        sendTo({ t: 'cmd', c: 'layout', ratio: 100 });
+    }
+    else
+        sendTo({ t: 'cmd', c: 'layout', ratio: 50 });
+});
+const md = navigator.mediaDevices;
+if (!md || !md.getDisplayMedia) {
+    $('#bScr').disabled = true;
+    $('#cap').textContent = 'Sdílení obrazovky prohlížeč v iPhonu a iPadu neumí. Funguje v Chrome/Edge na počítači a Androidu. ';
+}
+if (!md)
+    $('#bCam').disabled = true;
+function stopCall(k) { const x = calls[k]; if (x) {
+    try {
+        x.call.close();
+    }
+    catch (e) { }
+    x.stream.getTracks().forEach(t => t.stop());
+    delete calls[k];
+} const n = Object.keys(calls).length; $('#pv').hidden = !n; if (!n) {
+    dBg(null);
+    $('#pvV').srcObject = null;
+} setWake(); }
+function stopAll() { Object.keys(calls).forEach(stopCall); }
+addEventListener('pagehide', () => { stopAll(); try {
+    peer && peer.destroy();
+}
+catch (e) { } });
+function setWake() { wantWake = isDisp || Object.keys(calls).length > 0; wake(); }
+function publish(stream) {
+    if (!ok(sel)) {
+        stream.getTracks().forEach(t => t.stop());
+        return toast('Zařízení je offline');
+    }
+    stopCall(slot);
+    if (autoQ)
+        setQuality(wantQ(), true);
+    hint(stream);
+    const k = slot, call = peer.call(sel, stream, { metadata: { slot: k, name: me.name }, sdpTransform: sdpTune });
+    calls[k] = { call, stream, to: sel, t: Date.now() };
+    tune(call, quality);
+    stream.getTracks().forEach(t => t.onended = () => stopCall(k));
+    $('#pvV').srcObject = stream;
+    $('#pv').hidden = false;
+    dBg(stream);
+    setWake();
+    hap([12, 30, 12]);
+}
+$('#bScr').onclick = () => __awaiter(void 0, void 0, void 0, function* () { try {
+    if (autoQ)
+        setQuality(wantQ(), true);
+    publish(yield md.getDisplayMedia({ video: Object.assign(vidC(), { cursor: 'always' }), audio: audC, selfBrowserSurface: 'exclude', systemAudio: 'include' }));
+}
+catch (e) {
+    if (e.name !== 'NotAllowedError')
+        toast(e.message);
+} });
+$('#bCam').onclick = () => __awaiter(void 0, void 0, void 0, function* () { try {
+    if (autoQ)
+        setQuality(wantQ(), true);
+    publish(yield md.getUserMedia({ video: Object.assign(vidC(), { facingMode: 'environment' }), audio: audC }));
+}
+catch (e) {
+    toast(e.message);
+} });
+$('#bUrl').onclick = () => sendUrl($('#url').value, $('#bmM').value);
+$('#bNote').onclick = () => { stopCall(slot); sendTo({ t: 'cmd', c: 'note', slot, value: $('#note').value }); };
+$('#bClr').onclick = () => { stopCall(slot); sendTo({ t: 'cmd', c: 'clear', slot }); };
+$$('#lay [data-r]').forEach(b => b.onclick = () => sendTo({ t: 'cmd', c: 'layout', ratio: +b.dataset.r }));
+$('#bSw').onclick = () => { const t = calls.A; calls.A = calls.B; calls.B = t; sendTo({ t: 'cmd', c: 'swap' }); };
+let muted = false;
+const mediaCmd = (a, d) => sendTo({ t: 'cmd', c: 'media', slot, a, d });
+$('#mPlay').onclick = () => mediaCmd('toggle');
+$('#mBack').onclick = () => mediaCmd('seek', -10);
+$('#mFwd').onclick = () => mediaCmd('seek', 10);
+$('#mMute').onclick = () => { muted = !muted; $('#mMute').textContent = muted ? '🔇' : '🔊'; mediaCmd('mute', muted); };
+$('#vol').oninput = e => { if (muted) {
+    muted = false;
+    $('#mMute').textContent = '🔊';
+} sendTo({ t: 'cmd', c: 'vol', slot, v: e.target.value / 100 }); };
+// --- Živé kreslení (Telestrator) ---
+let drawOn = false, col = '#ff3b5c';
+const dC = $('#dC'), dx = dC.getContext('2d'), local = [];
+function setAR(a) { $('#dpw').style.aspectRatio = String(a); }
+function lseg(s, p, q) { const d = devicePixelRatio || 1; dx.strokeStyle = s.c; dx.lineWidth = 5 * d; dx.lineCap = dx.lineJoin = 'round'; dx.beginPath(); dx.moveTo(p[0] * dC.width, p[1] * dC.height); dx.lineTo(q[0] * dC.width, q[1] * dC.height); dx.stroke(); }
+function fitD() { const r = dC.getBoundingClientRect(), d = devicePixelRatio || 1; dC.width = Math.max(1, r.width * d); dC.height = Math.max(1, r.height * d); local.forEach(s => { if (s.pts.length === 1)
+    lseg(s, s.pts[0], s.pts[0]); for (let i = 1; i < s.pts.length; i++)
+    lseg(s, s.pts[i - 1], s.pts[i]); }); }
+try {
+    new ResizeObserver(fitD).observe($('#dpw'));
+}
+catch (e) { }
+function localClear() { local.length = 0; dx.clearRect(0, 0, dC.width, dC.height); }
+function dBg(stream, img) { const v = $('#dV'), i = $('#dI'); if (stream) {
+    v.srcObject = stream;
+    v.hidden = false;
+    i.hidden = true;
+}
+else if (img) {
+    i.src = img;
+    i.hidden = false;
+    v.hidden = true;
+    v.srcObject = null;
+}
+else {
+    v.srcObject = null;
+    v.hidden = true;
+    i.hidden = true;
+} }
+$('#drawTgl').onclick = () => { drawOn = !drawOn; $('#drawTgl').textContent = '✏️ Kreslit: ' + (drawOn ? 'zapnuto' : 'vypnuto'); $('#drawTgl').classList.toggle('p', drawOn); $('#dOff').hidden = drawOn; hap(10); };
+$$('#cols .cd').forEach(b => b.onclick = () => { col = b.dataset.c; $$('#cols .cd').forEach(x => x.classList.toggle('on', x === b)); });
+$('#inkClr').onclick = () => { sendTo({ t: 'cmd', c: 'inkclear' }); localClear(); hap(12); };
+{
+    let n = 0, cur = null, buf = [], raf = 0;
+    const pt = e => { const r = dC.getBoundingClientRect(); return [clamp((e.clientX - r.left) / r.width), clamp((e.clientY - r.top) / r.height)]; };
+    const flush = end => { raf = 0; if (cur && (buf.length || end))
+        sendTo({ t: 'draw', id: cur.id, c: cur.c, pts: buf.splice(0), end: !!end }); };
+    dC.onpointerdown = e => { if (!drawOn)
+        return; dC.setPointerCapture(e.pointerId); cur = { id: Date.now() + '-' + (n++), c: col, pts: [] }; local.push(cur); const p = pt(e); cur.pts.push(p); buf.push(p); lseg(cur, p, p); if (!raf)
+        raf = requestAnimationFrame(() => flush()); };
+    dC.onpointermove = e => { if (!cur)
+        return; (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(ev => { const p = pt(ev), l = cur.pts[cur.pts.length - 1]; cur.pts.push(p); buf.push(p); lseg(cur, l, p); }); if (!raf)
+        raf = requestAnimationFrame(() => flush()); };
+    dC.onpointerup = dC.onpointercancel = () => { if (!cur)
+        return; flush(true); cur = null; };
+}
+// --- Magic Guest Link ---
+$('#invBtn').onclick = () => { $('#invUrl').value = makeInvite(); $('#inv').hidden = false; };
+$('#invShare').onclick = () => __awaiter(void 0, void 0, void 0, function* () { const u = $('#invUrl').value; try {
+    if (navigator.share)
+        yield navigator.share({ title: 'Jednota', text: 'Připoj se ke mně v aplikaci Jednota', url: u });
+    else {
+        yield navigator.clipboard.writeText(u);
+        toast('Odkaz zkopírován');
+    }
+}
+catch (e) { } });
+$('#invCopy').onclick = () => navigator.clipboard.writeText($('#invUrl').value).then(() => toast('Odkaz zkopírován'), () => toast('Zkopíruj odkaz ručně'));
+$('#invClose').onclick = () => $('#inv').hidden = true;
+{
+    const p = $('#pad');
+    let raf = 0, x = .5, y = .5;
+    const mv = e => { const r = p.getBoundingClientRect(); x = (e.clientX - r.left) / r.width; y = (e.clientY - r.top) / r.height; if (!raf)
+        raf = requestAnimationFrame(() => { raf = 0; sendTo({ t: 'cmd', c: 'cur', x, y }); }); };
+    p.onpointerdown = e => { p.setPointerCapture(e.pointerId); mv(e); sendTo({ t: 'cmd', c: 'tap' }); };
+    p.onpointermove = e => e.buttons && mv(e);
+}
+// --- zpětný dotyk z displeje (laser na náhledu) ---
+function onTouch(m) {
+    const l = $('#laser');
+    l.style.left = m.x * 100 + '%';
+    l.style.top = m.y * 100 + '%';
+    if (m.ph === 'up') {
+        clearTimeout(onTouch.h);
+        onTouch.h = setTimeout(() => l.classList.remove('on'), 450);
+    }
+    else {
+        clearTimeout(onTouch.h);
+        l.classList.add('on');
+        if (m.ph === 'down')
+            hap(10);
+    }
+    window.dispatchEvent(new CustomEvent('jednota-touch', { detail: m }));
+}
+function onStat(m) { $('#pvStat').textContent = `${m.fps} fps · ${m.w}×${m.h}` + (sel && conns.get(sel) && conns.get(sel).rtt != null ? ` · ${conns.get(sel).rtt} ms` : ''); }
+// --- Presenter ---
+function toJpeg(f_1) {
+    return __awaiter(this, arguments, void 0, function* (f, max = 1600, q = .82) { const bmp = yield createImageBitmap(f), s = Math.min(1, max / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas'); c.width = bmp.width * s | 0; c.height = bmp.height * s | 0; c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q); });
+}
+let slides = [], si = 0, t0 = 0;
+$('#bSlides').onclick = () => $('#slideIn').click();
+$('#slideIn').onchange = (e) => __awaiter(void 0, void 0, void 0, function* () {
+    if (!e.target.files.length)
+        return;
+    toast('Zpracovávám snímky…');
+    slides = [];
+    for (const f of e.target.files)
+        try {
+            slides.push(yield toJpeg(f));
+        }
+        catch (x) { }
+    if (slides.length) {
+        si = 0;
+        t0 = Date.now();
+        $('#pres').hidden = false;
+        showSlide();
+    }
+    e.target.value = '';
+});
+function showSlide() { $('#pCur').src = slides[si]; $('#pNext').src = slides[si + 1] || ''; $('#pNext').hidden = !slides[si + 1]; $('#pNum').textContent = (si + 1) + ' / ' + slides.length; sendTo({ t: 'cmd', c: 'inkclear' }); localClear(); dBg(null, slides[si]); sendTo({ t: 'cmd', c: 'img', slot, data: slides[si] }); }
+$('#pFwd').onclick = () => { if (si < slides.length - 1) {
+    si++;
+    showSlide();
+}
+else
+    toast('Konec prezentace'); };
+$('#pPrev').onclick = () => { if (si > 0) {
+    si--;
+    showSlide();
+} };
+setInterval(() => { if (!slides.length)
+    return; const s = (Date.now() - t0) / 1000 | 0; $('#pTime').textContent = String(s / 60 | 0).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+// --- Mobil/PC ↔ zařízení ---
+$('#bTxt').onclick = () => { const v = $('#txt').value.trim(); if (v && sendTo({ t: 'msg', v })) {
+    $('#txt').value = '';
+    toast('Odesláno ✓');
+} };
+$('#bClip').onclick = () => __awaiter(void 0, void 0, void 0, function* () { try {
+    const v = yield navigator.clipboard.readText();
+    if (!v)
+        return toast('Schránka je prázdná');
+    if (sendTo({ t: 'clip', v }))
+        toast('Schránka odeslána ✓');
+}
+catch (e) {
+    toast('Povol přístup ke schránce');
+} });
+// --- Continuity Drop ---
+let dropFile = null, dropUrl = null;
+const card = $('#dcard');
+$('#bPick').onclick = () => $('#file').click();
+$('#file').onchange = e => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f)
+        return;
+    if (f.size > 25e6)
+        return toast('Max 25 MB');
+    dropFile = f;
+    card.hidden = false;
+    $('#bPick').hidden = true;
+    card.style.cssText = '';
+    if (dropUrl)
+        URL.revokeObjectURL(dropUrl);
+    dropUrl = /^image\//.test(f.type) ? URL.createObjectURL(f) : null;
+    card.style.backgroundImage = dropUrl ? `url(${dropUrl})` : 'none';
+    card.textContent = /^image\//.test(f.type) ? '' : '📄';
+};
+{
+    let drag = false, sy = 0, ly = 0, lt = 0, vy = 0, dy = 0;
+    card.onpointerdown = e => { drag = true; card.setPointerCapture(e.pointerId); sy = ly = e.clientY; lt = performance.now(); vy = 0; card.style.transition = 'none'; };
+    card.onpointermove = e => { if (!drag)
+        return; dy = Math.min(0, e.clientY - sy); const n = performance.now(); vy = (e.clientY - ly) / (n - lt || 1); ly = e.clientY; lt = n; card.style.transform = `translateY(${dy}px) scale(${1 + dy / 1400})`; card.style.opacity = 1 + dy / 520; };
+    card.onpointerup = card.onpointercancel = () => __awaiter(void 0, void 0, void 0, function* () {
+        if (!drag)
+            return;
+        drag = false;
+        if (dy < -100 || vy < -.7) {
+            card.style.transition = 'transform .55s var(--e),opacity .55s';
+            card.style.transform = 'translateY(-130vh) scale(.35)';
+            card.style.opacity = 0;
+            hap([14, 40, 14]);
+            const f = dropFile;
+            yield throwFile(f);
+            setTimeout(() => { card.hidden = true; card.style.cssText = ''; $('#bPick').hidden = false; dropFile = null; if (dropUrl) {
+                URL.revokeObjectURL(dropUrl);
+                dropUrl = null;
+            } }, 650);
+        }
+        else {
+            card.style.transition = 'transform .5s var(--sp),opacity .3s';
+            card.style.transform = '';
+            card.style.opacity = 1;
+        }
+        dy = 0;
+    });
+}
+function throwFile(f) {
+    return __awaiter(this, void 0, void 0, function* () {
+        if (!f || !sel)
+            return;
+        const d = devs[sel];
+        if (d.type === 'display') {
+            if (!/^image\//.test(f.type))
+                return toast('Displej přijímá jen obrázky');
+            if (sendTo({ t: 'cmd', c: 'img', slot, data: yield toJpeg(f) }))
+                toast('Přeletělo na displej ✓');
+        }
+        else if (sendTo({ t: 'file', name: f.name, type: f.type, data: yield f.arrayBuffer() }))
+            toast('Přeletělo ✓');
+    });
+}
+// --- Akce ---
+function renderActs() {
+    const g = $('#acts');
+    g.innerHTML = acts.length ? '' : '<div class="hint" style="grid-column:1/3">Žádné akce. Přidej první dole.</div>';
+    acts.forEach((a, i) => {
+        const b = document.createElement('button');
+        b.className = 'act';
+        b.innerHTML = `<b>${esc(a.ic || '⚡')}</b>${esc(a.nm)}${editing ? '<i>✕</i>' : ''}`;
+        b.onclick = () => {
+            if (editing) {
+                acts.splice(i, 1);
+                LS.set('acts', acts);
+                renderActs();
+                return;
+            }
+            if (a.tp === 'hook')
+                fetch(a.ur, { method: 'POST', mode: 'no-cors' }).then(() => toast('Odesláno ✓')).catch(() => toast('Chyba odeslání'));
+            else
+                location.href = a.ur;
+        };
+        g.append(b);
+    });
+}
+$('#editAct').onclick = () => { editing = !editing; renderActs(); };
+$('#aAdd').onclick = () => {
+    const nm = $('#aNm').value.trim(), ur = $('#aUr').value.trim();
+    if (!nm || !ur)
+        return toast('Vyplň název a adresu');
+    if ($('#aTp').value === 'hook' && !/^https:\/\//.test(ur))
+        return toast('Webhook musí být HTTPS');
+    acts.push({ ic: $('#aIc').value || '⚡', nm, tp: $('#aTp').value, ur });
+    LS.set('acts', acts);
+    $('#aNm').value = $('#aUr').value = $('#aIc').value = '';
+    renderActs();
+};
+// ================= REŽIM DISPLEJ =================
+const views = {}, tvCalls = { A: null, B: null }, prevFrames = { A: 0, B: 0 };
+function mkView(el, k) {
+    const v = document.createElement('div');
+    v.className = 'view2';
+    v.innerHTML = `<div class="empty">${k === 'A' ? 'Levá půlka' : 'Pravá půlka'}</div><video autoplay playsinline></video><iframe allow="autoplay; encrypted-media; fullscreen"></iframe><img alt=""><div class="note"></div><div class="fb"><div class="fbh"></div><div class="fbw"></div><a target="_blank" rel="noopener">Otevřít v novém okně ↗</a></div><a class="ext" target="_blank" rel="noopener" hidden>↗ nové okno</a><div class="lbl" hidden></div>`;
+    el.append(v);
+    views[k] = v;
+}
+function show(v, kind, label) {
+    ['video', 'iframe', 'img', '.note', '.fb'].forEach(q => v.querySelector(q).style.display = 'none');
+    v.querySelector('.empty').style.display = kind ? 'none' : 'flex';
+    v.querySelector('.ext').hidden = true;
+    if (kind)
+        v.querySelector(kind === 'note' ? '.note' : kind === 'fb' ? '.fb' : kind).style.display = kind === 'fb' ? 'flex' : 'block';
+    const l = v.querySelector('.lbl');
+    l.textContent = label || '';
+    l.hidden = !label;
+}
+function layout() { $('#sA').style.width = tvRatio + '%'; $('#sB').style.width = (100 - tvRatio) + '%'; $('#sA').style.display = tvRatio === 0 ? 'none' : 'block'; $('#sB').style.display = tvRatio === 100 ? 'none' : 'block'; }
+const broadcast = () => conns.forEach(c => c.ok && c.open && c.send({ t: 'state', ratio: tvRatio, ar: innerWidth / innerHeight }));
+function resetSlot(k) { const v = views[k]; clearTimeout(v._wd); const vd = v.querySelector('video'); try {
+    vd.pause();
+}
+catch (e) { } vd.srcObject = null; vd.removeAttribute('src'); const fr = v.querySelector('iframe'); fr.onload = null; fr.removeAttribute('data-yt'); fr.src = 'about:blank'; v.querySelector('img').removeAttribute('src'); show(v, null, ''); }
+function closeCall(k) { const c = tvCalls[k]; if (c) {
+    tvCalls[k] = null;
+    c.close();
+} }
+function tvCmd(m) {
+    const k = m.slot === 'B' ? 'B' : 'A', v = views[k];
+    if (m.c === 'layout') {
+        tvRatio = clamp(+m.ratio, 0, 100);
+        layout();
+        broadcast();
+    }
+    else if (m.c === 'swap') {
+        const a = $('#sA'), b = $('#sB'), va = views.A, vb = views.B;
+        a.append(vb);
+        b.append(va);
+        views.A = vb;
+        views.B = va;
+        [tvCalls.A, tvCalls.B] = [tvCalls.B, tvCalls.A];
+    }
+    else if (m.c === 'url') {
+        closeCall(k);
+        resetSlot(k);
+        const u = normUrl(m.value);
+        if (/^https?:\/\//i.test(u))
+            showUrl(k, u, m.mode);
+    }
+    else if (m.c === 'note') {
+        closeCall(k);
+        resetSlot(k);
+        v.querySelector('.note').textContent = String(m.value);
+        show(v, 'note', 'poznámka');
+    }
+    else if (m.c === 'img' && /^data:image\//.test(m.data)) {
+        closeCall(k);
+        resetSlot(k);
+        v.querySelector('img').src = m.data;
+        show(v, 'img', '');
+    }
+    else if (m.c === 'clear') {
+        closeCall(k);
+        resetSlot(k);
+    }
+    else if (m.c === 'vol') {
+        const vd = v.querySelector('video');
+        vd.muted = false;
+        vd.volume = clamp(+m.v);
+        if (v.querySelector('iframe').dataset.yt) {
+            ytSend(v, 'unMute');
+            ytSend(v, 'setVolume', [Math.round(clamp(+m.v) * 100)]);
+        }
+    }
+    else if (m.c === 'cur') {
+        const c = $('#cur');
+        c.style.display = 'block';
+        c.style.left = clamp(m.x) * innerWidth + 'px';
+        c.style.top = clamp(m.y) * innerHeight + 'px';
+    }
+    else if (m.c === 'tap') {
+        const c = $('#cur');
+        c.style.transform = 'scale(2)';
+        setTimeout(() => c.style.transform = '', 150);
+    }
+    else if (m.c === 'media')
+        media(k, m.a, m.d);
+    else if (m.c === 'inkclear')
+        inkClear();
+}
+// --- Media Deck (příjem) ---
+const yt = {};
+function ytId(u) { const m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/); return m && m[1]; }
+function ytSend(v, func, args) { try {
+    v.querySelector('iframe').contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: args || [] }), '*');
+}
+catch (e) { } }
+function media(k, a, d) {
+    const v = views[k], vd = v.querySelector('video'), fr = v.querySelector('iframe');
+    if (vd.style.display === 'block') {
+        if (a === 'toggle')
+            vd.paused ? vd.play() : vd.pause();
+        else if (a === 'seek') {
+            if (isFinite(vd.duration) && vd.duration > 0)
+                vd.currentTime = clamp(vd.currentTime + (+d || 0), 0, vd.duration);
+        }
+        else if (a === 'mute')
+            vd.muted = !!d;
+    }
+    else if (fr.style.display === 'block' && fr.dataset.yt) {
+        const s = yt[k] || {};
+        if (a === 'toggle')
+            ytSend(v, s.st === 2 ? 'playVideo' : 'pauseVideo');
+        else if (a === 'seek')
+            ytSend(v, 'seekTo', [Math.max(0, (s.t || 0) + (+d || 0)), true]);
+        else if (a === 'mute')
+            ytSend(v, d ? 'mute' : 'unMute');
+    }
+}
+addEventListener('message', e => {
+    if (!isDisp || !String(e.origin).endsWith('youtube.com'))
+        return;
+    let m;
+    try {
+        m = JSON.parse(e.data);
+    }
+    catch (_a) {
+        return;
+    }
+    const k = ['A', 'B'].find(x => views[x] && views[x].querySelector('iframe').contentWindow === e.source);
+    if (!k || m.event !== 'infoDelivery' || !m.info)
+        return;
+    yt[k] = yt[k] || {};
+    if (m.info.currentTime != null)
+        yt[k].t = m.info.currentTime;
+    if (m.info.playerState != null)
+        yt[k].st = m.info.playerState;
+});
+// --- Telestrator (příjem) ---
+const ink = { cv: null, cx: null, list: [], cur: {} }, INK = ['#ff3b5c', '#ffd60a', '#30d158'];
+function inkInit() { ink.cv = $('#ink'); ink.cx = ink.cv.getContext('2d'); const fit = () => { const d = devicePixelRatio || 1; ink.cv.width = innerWidth * d; ink.cv.height = innerHeight * d; inkRedraw(); }; addEventListener('resize', fit); fit(); }
+function iseg(c, p, q) { const x = ink.cx, w = Math.max(4, innerWidth * .0045) * (devicePixelRatio || 1); x.strokeStyle = c; x.shadowColor = c; x.shadowBlur = w * .8; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(p[0] * ink.cv.width, p[1] * ink.cv.height); x.lineTo(q[0] * ink.cv.width, q[1] * ink.cv.height); x.stroke(); }
+function inkRedraw() { ink.cx.clearRect(0, 0, ink.cv.width, ink.cv.height); ink.list.forEach(s => { if (s.pts.length === 1)
+    iseg(s.c, s.pts[0], s.pts[0]); for (let i = 1; i < s.pts.length; i++)
+    iseg(s.c, s.pts[i - 1], s.pts[i]); }); }
+function inkDraw(m) {
+    if (!ink.cx || !Array.isArray(m.pts))
+        return;
+    const id = String(m.id);
+    let s = ink.cur[id];
+    if (!s) {
+        s = ink.cur[id] = { c: INK.includes(m.c) ? m.c : INK[0], pts: [] };
+        ink.list.push(s);
+        if (ink.list.length > 400)
+            ink.list.shift();
+    }
+    m.pts.slice(0, 64).forEach(p => { const q = [clamp(+p[0]), clamp(+p[1])], l = s.pts[s.pts.length - 1]; s.pts.push(q); iseg(s.c, l || q, q); });
+    if (m.end)
+        delete ink.cur[id];
+}
+function inkClear() { ink.list = []; ink.cur = {}; if (ink.cx)
+    ink.cx.clearRect(0, 0, ink.cv.width, ink.cv.height); }
+function ripple(x, y) { const r = document.createElement('i'); r.className = 'rip'; r.style.left = x + 'px'; r.style.top = y + 'px'; document.body.append(r); setTimeout(() => r.remove(), 650); }
+function bindTouch(el, k) {
+    let down = false, raf = 0, last = null;
+    const norm = e => {
+        const v = el.querySelector('video'), r = v.getBoundingClientRect();
+        let w = r.width, h = r.height, ox = r.left, oy = r.top;
+        if (v.videoWidth) {
+            const s = Math.min(w / v.videoWidth, h / v.videoHeight), cw = v.videoWidth * s, ch = v.videoHeight * s;
+            ox += (w - cw) / 2;
+            oy += (h - ch) / 2;
+            w = cw;
+            h = ch;
+        }
+        return { x: clamp((e.clientX - ox) / w), y: clamp((e.clientY - oy) / h) };
+    };
+    const snd = (ph, p) => { const call = tvCalls[k]; if (!call)
+        return; const c = conns.get(call.peer); if (c && c.ok && c.open)
+        c.send({ t: 'touch', slot: k, ph, x: p.x, y: p.y }); };
+    el.addEventListener('pointerdown', e => { hudShow(); ripple(e.clientX, e.clientY); if (el.querySelector('video').style.display !== 'block')
+        return; down = true; el.setPointerCapture(e.pointerId); last = norm(e); snd('down', last); });
+    el.addEventListener('pointermove', e => { if (!down)
+        return; last = norm(e); if (!raf)
+        raf = requestAnimationFrame(() => { raf = 0; snd('move', last); }); });
+    const up = () => { if (down) {
+        down = false;
+        snd('up', last || { x: 0, y: 0 });
+    } };
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+}
+function goFS() { const e = document.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen || e.msRequestFullscreen; if (f)
+    try {
+        const r = f.call(e);
+        if (r && r.catch)
+            r.catch(() => { });
+    }
+    catch (x) { } }
+function hudShow() { const h = $('#hud'); h.classList.remove('h'); clearTimeout(hudShow.t); hudShow.t = setTimeout(() => h.classList.add('h'), 3500); }
+function initDisp() {
+    $('#app').hidden = true;
+    $('#tv').hidden = false;
+    inkInit();
+    addEventListener('resize', broadcast);
+    mkView($('#sA'), 'A');
+    mkView($('#sB'), 'B');
+    layout();
+    show(views.A, null);
+    show(views.B, null);
+    bindTouch($('#sA'), 'A');
+    bindTouch($('#sB'), 'B');
+    $('#tvName').textContent = $('#pairName').textContent = me.name;
+    $('#tvCode').textContent = $('#pairCode').textContent = myCode();
+    drawQR($('#tvQr'), joinUrl());
+    drawQR($('#pairQr'), joinUrl());
+    $('#tvUrl').textContent = joinUrl();
+    wantWake = true;
+    wake();
+    $('#tvStart').onclick = () => { $('#tvgo').hidden = true; goFS(); setWake(); hudShow(); ui(); };
+    $('#hQr').onclick = () => { showPair = !showPair; ui(); };
+    $('#hFs').onclick = () => { (document.fullscreenElement || document.webkitFullscreenElement) ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : goFS(); };
+    onCall = call => {
+        if (!devs[call.peer]) {
+            call.close();
+            return;
+        }
+        const k = call.metadata && call.metadata.slot === 'B' ? 'B' : 'A';
+        closeCall(k);
+        tvCalls[k] = call;
+        try {
+            call.answer(undefined, { sdpTransform: sdpTune });
+        }
+        catch (e) {
+            call.answer();
+        }
+        call.on('stream', s => {
+            const v = views[k], vd = v.querySelector('video');
+            if (vd.srcObject === s)
+                return;
+            resetSlot(k);
+            vd.srcObject = s;
+            vd.muted = false;
+            vd.play().catch(() => { vd.muted = true; vd.play(); });
+            prevFrames[k] = 0;
+            show(v, 'video', 'živě: ' + String((call.metadata || {}).name || ''));
+            try {
+                call.peerConnection.getReceivers().forEach(r => { if ('jitterBufferTarget' in r)
+                    r.jitterBufferTarget = 30; });
+            }
+            catch (e) { }
+        });
+        call.on('close', () => { const kk = Object.keys(tvCalls).find(x => tvCalls[x] === call); if (kk) {
+            tvCalls[kk] = null;
+            resetSlot(kk);
+        } });
+    };
+    setInterval(() => {
+        if (!tvCalls.A && !tvCalls.B)
+            return;
+        let best = 0;
+        ['A', 'B'].forEach(k => {
+            const call = tvCalls[k], vd = views[k].querySelector('video');
+            if (!call || vd.style.display !== 'block' || !vd.getVideoPlaybackQuality)
+                return;
+            const n = vd.getVideoPlaybackQuality().totalVideoFrames, fps = Math.max(0, n - prevFrames[k]);
+            prevFrames[k] = n;
+            best = Math.max(best, fps);
+            const c = conns.get(call.peer);
+            if (c && c.ok && c.open)
+                c.send({ t: 'stat', slot: k, fps, w: vd.videoWidth, h: vd.videoHeight });
+            if (c && c.rtt != null)
+                $('#hms').textContent = c.rtt + ' ms' + (c.path ? ' · ' + pathShort(c) : '');
+        });
+        $('#hfps').textContent = best ? best + ' fps' : '– fps';
+    }, 1000);
+}
+if (isDisp)
+    initDisp();
+else
+    $('#tv').hidden = true;
+// ================= WEBY: blokování rámečků, záložky =================
+const BLOCKED = /(^|\.)(google\.[a-z.]+|facebook\.com|instagram\.com|x\.com|twitter\.com|netflix\.com|linkedin\.com|github\.com|amazon\.[a-z.]+|microsoft\.com|live\.com|office\.com|apple\.com|icloud\.com|paypal\.com|whatsapp\.com|reddit\.com|tiktok\.com|spotify\.com|disneyplus\.com|hbomax\.com|max\.com|primevideo\.com|twitch\.tv|bing\.com|yahoo\.com|chatgpt\.com|openai\.com|claude\.ai|slack\.com|zoom\.us|dropbox\.com)$/i;
+function normUrl(u) { u = String(u || '').trim(); if (!u)
+    return ''; if (!/^[a-z][a-z0-9+.\-]*:\/\//i.test(u))
+    u = 'https://' + u; return u; }
+function bmHost(u) { try {
+    return new URL(u).hostname.replace(/^www\./, '');
+}
+catch (e) {
+    return u;
+} }
+function isBlocked(u) { return !ytId(u) && BLOCKED.test(bmHost(u)); }
+let bms = LS.get('bm', []), editBm = false;
+function sendUrl(u, m) {
+    u = normUrl(u);
+    if (!/^https?:\/\//i.test(u))
+        return toast('Zadej platnou adresu webu');
+    stopCall(slot);
+    if ((m || 'auto') === 'auto' && isBlocked(u))
+        toast('Tenhle web zakazuje vložení – displej nabídne otevření v novém okně');
+    sendTo({ t: 'cmd', c: 'url', slot, value: u, mode: m || 'auto' });
+}
+function renderBm() {
+    [['#bmList', 'send'], ['#bmListAct', 'open']].forEach(x => {
+        const g = $(x[0]);
+        if (!g)
+            return;
+        g.innerHTML = bms.length ? '' : '<div class="hint" style="grid-column:1/3">Zatím žádné záložky.</div>';
+        bms.forEach((b, i) => {
+            const el = document.createElement('button');
+            el.className = 'btn bm';
+            el.innerHTML = '<b>' + esc(b.i || '🌐') + '</b><span>' + esc(b.n || bmHost(b.u)) + '</span>' + (editBm ? '<i>✕</i>' : '');
+            el.onclick = () => { if (editBm) {
+                bms.splice(i, 1);
+                LS.set('bm', bms);
+                renderBm();
+                return;
+            } if (x[1] === 'send')
+                sendUrl(b.u, b.m);
+            else
+                window.open(b.u, '_blank', 'noopener'); };
+            g.appendChild(el);
+        });
+    });
+}
+$('#bmAdd').onclick = () => {
+    const u = normUrl($('#url').value);
+    if (!/^https?:\/\//i.test(u))
+        return toast('Nejdřív zadej adresu webu');
+    bms.push({ n: $('#bmN').value.trim() || bmHost(u), u, i: $('#bmI').value.trim() || '🌐', m: $('#bmM').value });
+    LS.set('bm', bms);
+    $('#bmN').value = $('#bmI').value = '';
+    renderBm();
+    toast('Záložka uložena ⭐');
+};
+$('#editBm').onclick = () => { editBm = !editBm; renderBm(); };
+function showUrl(k, u, mode) {
+    const v = views[k], fr = v.querySelector('iframe'), yid = ytId(u);
+    v.querySelector('.ext').href = u;
+    if (yid) {
+        fr.dataset.yt = 1;
+        fr.onload = () => { try {
+            fr.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
+        }
+        catch (e) { } };
+        fr.src = 'https://www.youtube.com/embed/' + yid + '?enablejsapi=1&autoplay=1&playsinline=1&rel=0';
+        show(v, 'iframe', 'YouTube');
+        v.querySelector('.ext').hidden = false;
+        return;
+    }
+    if (mode === 'blank' || (mode !== 'frame' && isBlocked(u))) {
+        fallback(v, u, mode === 'blank' ? 'Tento web je nastavený na otevření v novém okně.' : 'Tento web zakazuje vložení do jiných stránek (X-Frame-Options / CSP).');
+        return;
+    }
+    let done = false;
+    fr.onload = () => { done = true; clearTimeout(v._wd); };
+    fr.src = u;
+    show(v, 'iframe', 'web: ' + bmHost(u));
+    v.querySelector('.ext').hidden = false;
+    clearTimeout(v._wd);
+    v._wd = setTimeout(() => { if (!done)
+        fallback(v, u, 'Web se do 9 s nenačetl do rámečku (pravděpodobně zakazuje vložení).'); }, 9000);
+}
+function fallback(v, u, why) { clearTimeout(v._wd); const fr = v.querySelector('iframe'); fr.onload = null; fr.src = 'about:blank'; show(v, 'fb', ''); const f = v.querySelector('.fb'); f.querySelector('.fbh').textContent = bmHost(u); f.querySelector('.fbw').textContent = why; const a = f.querySelector('a'); a.href = u; try {
+    a.focus();
+}
+catch (e) { } }
+// ================= POLOHA ZAŘÍZENÍ =================
+let geo = LS.get('geo', {}), shareLoc = LS.get('shareLoc', true);
+const locTxt = () => shareLoc && geo.txt ? geo.txt : '';
+function showMyLoc() {
+    const t = geo.txt ? geo.txt : '';
+    const el = $('#myLoc');
+    if (el)
+        el.textContent = t ? '📍 ' + t + (geo.src === 'ip' ? ' (přibližně podle IP)' : '') : (geo.err ? '📍 Poloha nedostupná (' + geo.err + ')' : '📍 Zjišťuji polohu…');
+    ['#tvLoc', '#pairLoc'].forEach(q => { const e = $(q); if (e)
+        e.textContent = t ? '📍 ' + t : ''; });
+}
+function locGps() { return new Promise((res, rej) => { if (!navigator.geolocation)
+    return rej(new Error('bez GPS')); navigator.geolocation.getCurrentPosition(p => res(p.coords), e => rej(e), { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 }); }); }
+function locNominatim(lat, lon) {
+    return __awaiter(this, void 0, void 0, function* () {
+        const j = yield tmo(fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lon + '&zoom=18&addressdetails=1&accept-language=cs').then(r => r.json()), 9000);
+        const a = (j && j.address) || {};
+        const street = [a.road || a.pedestrian || a.footway || a.path || a.cycleway, a.house_number].filter(Boolean).join(' '), city = a.city || a.town || a.village || a.municipality || a.hamlet || a.suburb;
+        return [street, city].filter(Boolean).join(', ');
+    });
+}
+function locIp() {
+    return __awaiter(this, void 0, void 0, function* () {
+        const eps = [['https://ipwho.is/', j => j.success === false ? '' : j.city], ['https://ipapi.co/json/', j => j.error ? '' : j.city]];
+        for (let i = 0; i < eps.length; i++) {
+            try {
+                const j = yield tmo(fetch(eps[i][0]).then(r => r.json()), 7000), c = eps[i][1](j);
+                if (c)
+                    return c;
+            }
+            catch (e) { }
+        }
+        return '';
+    });
+}
+function geoUpdate(force) {
+    return __awaiter(this, void 0, void 0, function* () {
+        if (!force && geo.txt && Date.now() - (geo.ts || 0) < 18e5) {
+            showMyLoc();
+            return;
+        }
+        let txt = '', src = '', err = '';
+        const skipGps = !force && LS.get('geoDenied', false);
+        if (!skipGps) {
+            try {
+                const c = yield locGps();
+                txt = yield locNominatim(c.latitude, c.longitude);
+                if (txt)
+                    src = 'gps';
+                LS.set('geoDenied', false);
+            }
+            catch (e) {
+                if (e && e.code === 1) {
+                    err = 'GPS nepovoleno';
+                    LS.set('geoDenied', true);
+                }
+                else
+                    err = '';
+            }
+        }
+        if (!txt) {
+            txt = yield locIp();
+            if (txt)
+                src = 'ip';
+        }
+        if (txt) {
+            geo = { txt, src, ts: Date.now() };
+            LS.set('geo', geo);
+        }
+        else
+            geo = Object.assign({}, geo, { err: err || 'nepodařilo se zjistit' });
+        showMyLoc();
+        conns.forEach(c => c.open && c.send(hello(c.peer)));
+    });
+}
+$('#shareLoc').checked = shareLoc;
+$('#shareLoc').onchange = e => { shareLoc = e.target.checked; LS.set('shareLoc', shareLoc); conns.forEach(c => c.open && c.send(hello(c.peer))); };
+$('#liteTgl').checked = lite;
+$('#liteTgl').onchange = e => { LS.set('lite', e.target.checked); document.documentElement.classList.toggle('lite', e.target.checked); };
+$('#locRef').onclick = () => { $('#myLoc').textContent = '📍 Zjišťuji polohu…'; geoUpdate(true); };
+ui();
+renderActs();
+renderBm();
+showMyLoc();
+setTimeout(() => geoUpdate(), 1500);
+try {
+    if (navigator.serviceWorker)
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible')
+            r.update().catch(() => { }); }); }).catch(() => { });
+}
+catch (e) { }
+</script></body></html>
